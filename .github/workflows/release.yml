@@ -1,0 +1,124 @@
+# Builds the Kroz ports for the Asciiverse catalog: one archive per game
+# and target, named <id>-<target>.tar.gz (Linux, macOS) or .zip
+# (Windows), plus one SHA256SUMS, attached to a GitHub release
+# (hub/catalog/SCHEMA.md, release.source = "github"; the games form a
+# collection released together).
+#
+# Tags look like v0.1.0. Rust is pinned to 1.93.1. Linux builds are
+# glibc, not static musl: the speaker goes through rodio's ALSA output and
+# gamepads through gilrs and udev, both linked dynamically (libasound2,
+# libudev1). Built on Ubuntu 22.04, so they run on glibc 2.35 and newer.
+# Each archive carries its game's binary, README.md and LICENSE.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "existing tag to build and release"
+        required: true
+
+env:
+  GAMES: lost-kroz return-kroz temple-kroz crusade-kroz
+  TAG: ${{ inputs.tag || github.ref_name }}
+  RUST: "1.93.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-gnu, runner: ubuntu-22.04 }
+          - { target: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm }
+          - { target: aarch64-apple-darwin, runner: macos-15 }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2022 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-2022 }
+    runs-on: ${{ matrix.runner }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+
+      - name: Build
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+          rustup target add ${{ matrix.target }}
+          cargo build --release --locked --bins --target ${{ matrix.target }}
+
+      - name: Test
+        if: matrix.target != 'aarch64-pc-windows-msvc'
+        shell: bash
+        run: cargo test --release --locked --target ${{ matrix.target }}
+
+      - name: Check Linux links
+        if: runner.os == 'Linux'
+        run: |
+          for g in $GAMES; do
+            b=target/${{ matrix.target }}/release/$g
+            strip $b
+            file $b
+            ! ldd $b | grep -v -E 'linux-vdso|libc\.so|libm\.so|libgcc_s|ld-linux|libasound|libudev'
+          done
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          for g in $GAMES; do
+            rm -rf stage && mkdir stage
+            cp README.md LICENSE stage/
+            if [ "${{ runner.os }}" = Windows ]; then
+              cp target/${{ matrix.target }}/release/$g.exe stage/
+              (cd stage && 7z a -tzip "../dist/$g-${{ matrix.target }}.zip" .)
+            else
+              cp target/${{ matrix.target }}/release/$g stage/
+              [ "${{ runner.os }}" = macOS ] && strip stage/$g
+              tar -czf "dist/$g-${{ matrix.target }}.tar.gz" -C stage .
+            fi
+          done
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+
+  release:
+    needs: [build]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Kroz ports $TAG" \
+                 --notes "The Kroz ports $TAG for the Asciiverse catalog, one archive per game. The README lists the controls."
+          gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber
