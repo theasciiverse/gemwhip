@@ -15,6 +15,18 @@ path = "src/lib.rs"
 name = "lost-kroz"
 path = "src/bin/lost-kroz.rs"
 
+[[bin]]
+name = "return-kroz"
+path = "src/bin/return-kroz.rs"
+
+[[bin]]
+name = "temple-kroz"
+path = "src/bin/temple-kroz.rs"
+
+[[bin]]
+name = "crusade-kroz"
+path = "src/bin/crusade-kroz.rs"
+
 [dependencies]
 ratatui = "0.30"
 log = "0.4"

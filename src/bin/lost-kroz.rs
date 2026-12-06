@@ -16,9 +16,6 @@ fn main() {
         id: kroz::lost::ID,
         title: kroz::lost::TITLE,
         help: HELP,
-        run: |d| {
-            let mut g = kroz::lost::Lost::new(d);
-            kroz::lost::play(&mut g);
-        },
+        run: kroz::lost::run,
     });
 }

@@ -1431,6 +1431,12 @@ impl SaveStuff {
     }
 }
 
+/// The whole program on the PC it is given.
+pub fn run(d: Dos) {
+    let mut g = Lost::new(d);
+    play(&mut g);
+}
+
 /// Runs the game until it ends, catching the `Halt` that ends it.
 pub fn play(game: &mut Lost) -> bool {
     let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| game.run()));

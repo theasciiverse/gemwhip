@@ -8,5 +8,8 @@ pub mod cp437;
 pub mod dos;
 pub mod front;
 pub mod lost;
+pub mod crusade;
+pub mod temple;
+pub mod returnk;
 pub mod pascal;
 pub mod state;
