@@ -419,7 +419,7 @@ impl Return {
                 self.flash(9, 25, "Statues are very dangerous...they drain your Gems!");
             }
             47 => self.wall_vanish(xway, yway),
-            // K R O Z
+            // the bonus letters G E M S (K R O Z in the original)
             48..=51 => {
                 self.go(xway, yway);
                 self.grab_sound();
@@ -451,7 +451,7 @@ impl Return {
                             self.nosound();
                             self.score += 1000;
                             self.update_info();
-                            self.flash(17, 25, "Super Kroz Bonus -- 10,000 points!");
+                            self.flash(16, 25, "Super Gemwhip Bonus -- 10,000 points!");
                         }
                     }
                 }
@@ -515,7 +515,7 @@ impl Return {
             self.bak(2, 7);
             self.wc(STAIRS);
             self.restore_border();
-            self.flash(14, 25, "You are magically transported from Kroz!");
+            self.flash(13, 25, "You are magically transported from Gemwhip!");
             self.clear_keys();
             self.col(15, 15);
             self.bak(0, 0);
@@ -636,7 +636,7 @@ impl Return {
         self.nosound();
         self.keep_i_vars();
         if self.level == 20 {
-            self.flash(10, 25, "You've finally reached the deepest level of Kroz!");
+            self.flash(9, 25, "You've finally reached the deepest level of Gemwhip!");
         } else {
             self.flash(16, 25, "Press any key to begin this level.");
         }

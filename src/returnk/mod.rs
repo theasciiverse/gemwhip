@@ -18,7 +18,7 @@ use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
 pub const ID: &str = "gemwhip-return";
-pub const TITLE: &str = "Return to Kroz";
+pub const TITLE: &str = "Return to Gemwhip";
 
 const RETURN_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/RETURN/RETURN.LEV");
 
@@ -259,7 +259,7 @@ impl Return {
             i_py: 0,
             i_found: [false; 256],
             hs_list: vec![HsEntry::default(); 16],
-            source: pascal::procedures(RETURN_LEV),
+            source: pascal::procedures(&crate::names::levels(RETURN_LEV)),
         }
     }
 
@@ -679,7 +679,7 @@ impl Return {
             }
         }
         if self.level == 20 {
-            self.flash(10, 25, "You've finally reached the deepest level of Kroz!");
+            self.flash(9, 25, "You've finally reached the deepest level of Gemwhip!");
         } else {
             self.flash(16, 25, "Press any key to begin this level.");
         }

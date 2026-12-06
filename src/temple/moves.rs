@@ -546,7 +546,7 @@ impl Temple {
                     self.nosound();
                     self.score += 1000;
                     self.update_info();
-                    self.flash(17, 25, "Super Kroz Bonus -- 10,000 points!");
+                    self.flash(16, 25, "Super Gemwhip Bonus -- 10,000 points!");
                 }
             }
             // OWalls
@@ -611,7 +611,7 @@ impl Temple {
             self.bak(2, 7);
             self.wc(STAIRS);
             self.restore_border();
-            self.flash(14, 25, "You are magically transported from Kroz!");
+            self.flash(13, 25, "You are magically transported from Gemwhip!");
             self.clear_keys();
             self.tally(15, "Your Gems are worth 100 points each...", self.gems, 8, 100, 10, 20);
             self.tally(15, "Your Whips are worth 100 points each...", self.whips, 10, 200, 10, 20);
@@ -1098,7 +1098,7 @@ impl Temple {
             11 => (12, "Adventurer, I hope you got this object last."),
             13 => (4, "You'll need the 5 keys from a previous level to go further."),
             15 => (4, "You should whip the Speed Time spell in front of the stairs."),
-            17 => (4, "Step diagonally through the doors to get the \"KROZ\" letters."),
+            17 => (4, "Step diagonally through the doors to get the \"GEMS\" letters."),
             19 => (3, "Adventurer, your teleport spells won't take you to the south."),
             20 => (3, "You must cross the lava, Adventurer, to obtain the Holy Grail!"),
             _ => return,

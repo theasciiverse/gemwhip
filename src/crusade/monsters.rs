@@ -174,7 +174,7 @@ impl Crusade {
             }
         }
         if self.level == 20 || self.level == 25 {
-            self.flash(9, 25, "You've finally reached the deepest chamber of Kroz!");
+            self.flash(8, 25, "You've finally reached the deepest chamber of Gemwhip!");
         } else {
             self.flash(17, 25, "Press any key to begin this level.");
         }

@@ -119,7 +119,7 @@ impl Crusade {
         self.bak(0, 0);
         self.d.clrscr();
         self.gotoxy(28, 1);
-        self.write("THE FINAL CRUSADE OF KROZ");
+        self.write("GEMWHIP: THE FINAL CRUSADE");
         self.gotoxy(26, 2);
         self.writeln("An Apogee Software Production");
         self.cur(1);

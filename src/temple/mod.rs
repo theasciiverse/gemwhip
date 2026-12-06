@@ -19,7 +19,7 @@ use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
 pub const ID: &str = "gemwhip-temple";
-pub const TITLE: &str = "Temple of Kroz";
+pub const TITLE: &str = "Temple of Gemwhip";
 
 const TEMPLE_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/TEMPLE/TEMPLE.LEV");
 
@@ -262,7 +262,7 @@ impl Temple {
             hide_open_wall: false,
             hide_create: false,
             color: false,
-            source: pascal::procedures(TEMPLE_LEV),
+            source: pascal::procedures(&crate::names::levels(TEMPLE_LEV)),
         }
     }
 
@@ -687,7 +687,7 @@ impl Temple {
     /// The flash at the start of a level.
     pub(crate) fn level_flash(&mut self) {
         if self.level == 20 {
-            self.flash(10, 25, "You've finally reached the deepest level of Kroz!");
+            self.flash(9, 25, "You've finally reached the deepest level of Gemwhip!");
         } else {
             self.flash(17, 25, "Press any key to begin this level.");
         }

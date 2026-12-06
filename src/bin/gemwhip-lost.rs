@@ -1,6 +1,6 @@
-//! The Lost Adventures of Kroz (Scott Miller, Apogee, 1990).
+//! Gemwhip: The Lost Adventures (Scott Miller, Apogee, 1990).
 
-const HELP: &str = "gemwhip-lost: The Lost Adventures of Kroz (Scott Miller, 1990)
+const HELP: &str = "gemwhip-lost: Gemwhip: The Lost Adventures (Scott Miller, 1990)
 
 Seventy-five levels of gems, whips, teleports and monsters. Arrows (and
 Home, PgUp, End, PgDn for the diagonals) or U I O J K N M , move;

@@ -1,6 +1,6 @@
-//! The Final Crusade of Kroz (Scott Miller, 1990).
+//! Gemwhip: The Final Crusade (Scott Miller, 1990).
 
-const HELP: &str = "gemwhip-crusade: The Final Crusade of Kroz (Scott Miller, 1990)
+const HELP: &str = "gemwhip-crusade: Gemwhip: The Final Crusade (Scott Miller, 1990)
 
 Arrows (and Home, PgUp, End, PgDn for the diagonals) or U I O J K N M ,
 move; W whips, T teleports, P pauses, S saves, R restores, Q or Esc quits.

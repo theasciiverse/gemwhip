@@ -51,8 +51,10 @@ fn level_one_matches_the_source() {
     g.next_level();
     g.display_playfield();
     let text = g.d.sh.screen().text();
-    // the lower-case letters of "return#to#kroz" are drawn in capitals
+    // the lower-case letters of "return#to#gemwhip" are drawn in capitals
     assert!(text.contains("RETURN"), "{text}");
+    assert!(text.contains("GEMWHIP"), "{text}");
+    assert!(!text.contains("KROZ"), "{text}");
     assert!(text.contains("SCOTT"), "{text}");
     assert_eq!(g.slow, 142);
     assert_eq!(g.fast, 234);

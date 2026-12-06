@@ -128,8 +128,8 @@ impl Return {
         self.bor(3);
         self.cur(3);
         self.col(9, 9);
-        self.gotoxy(33, 3);
-        self.write("RETURN TO KROZ");
+        self.gotoxy(32, 3);
+        self.write("RETURN TO GEMWHIP");
         self.gotoxy(18, 10);
         self.col(15, 7);
         self.write("Is your screen Color or Monochrome (C/M)? C");
@@ -293,12 +293,12 @@ impl Return {
         self.bor(4);
         self.d.clrscr();
         self.cur(3);
-        self.gotoxy(32, 1);
+        self.gotoxy(31, 1);
         self.col(4, 7);
         self.bak(1, 0);
-        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
-        self.gotoxy(32, 3);
-        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
+        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
+        self.gotoxy(31, 3);
+        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
         self.gotoxy(25, 5);
         self.col(15, 15);
         self.write("An Apogee Software Production");
@@ -306,12 +306,12 @@ impl Return {
         self.write("Created by Scott Miller");
         self.gotoxy(1, 9);
         self.col(11, 7);
-        self.writeln("  In your search for the precious Crown within the mysterious kingdom of Kroz");
-        self.writeln("  you have blundered upon a secret passage leading deep into the Earth.  With");
-        self.writeln("  your worn lantern you journey downward void of fear,  sweat beading on your");
-        self.writeln("  forehead as you anticipate great treasures.  Undoubtedly, the Crown must be");
-        self.writeln("  guarded by unspeakable dangers.  Still, armed with a whip and great courage");
-        self.writeln("           you decide to continue your quest, and journey downward...");
+        self.writeln("  In your search for the precious Crown within the mysterious kingdom of");
+        self.writeln("  Gemwhip you have blundered upon a secret passage leading deep into the Earth.");
+        self.writeln("  With your worn lantern you journey downward void of fear,  sweat beading on");
+        self.writeln("  your forehead as you anticipate great treasures.  Undoubtedly, the Crown must");
+        self.writeln("  be guarded by unspeakable dangers.  Still, armed with a whip and great");
+        self.writeln("       courage you decide to continue your quest, and journey downward...");
         self.gotoxy(1, 17);
         self.col(10, 7);
         self.write("         Use the cursor keys to move yourself (");
@@ -345,10 +345,10 @@ impl Return {
         self.bak(4, 7);
         loop {
             loop {
-                self.gotoxy(32, 2);
+                self.gotoxy(31, 2);
                 let r = self.random(16);
                 self.col(r, 0);
-                self.write(" RETURN TO KROZ ");
+                self.write(" RETURN TO GEMWHIP ");
                 self.delay(50);
                 if self.keypressed() {
                     break;
@@ -402,10 +402,10 @@ impl Return {
         self.write("Press any key.");
         self.bak(4, 7);
         loop {
-            self.gotoxy(32, 2);
+            self.gotoxy(31, 2);
             let r = self.random(16);
             self.col(r, 0);
-            self.write(" RETURN TO KROZ ");
+            self.write(" RETURN TO GEMWHIP ");
             self.delay(50);
             if self.keypressed() {
                 break;
@@ -421,22 +421,22 @@ impl Return {
             self.d.clrscr();
             self.cur(3);
             self.col(15, 9);
-            self.gotoxy(33, 2);
-            self.write("RETURN TO KROZ");
+            self.gotoxy(32, 2);
+            self.write("RETURN TO GEMWHIP");
             self.gotoxy(17, 4);
             self.col(6, 7);
             self.write("Copyright (c) 1990 Apogee Software Productions");
-            self.gotoxy(7, 6);
-            self.write("Version 1.2 -- Volume I of the Super Kroz Trilogy by Scott Miller");
+            self.gotoxy(6, 6);
+            self.write("Version 1.2 -- Volume I of the Super Gemwhip Trilogy by Scott Miller");
             self.gotoxy(1, 8);
             self.col(4, 7);
             for _ in 1..=80 {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (14, "B", "egin your descent into Kroz..."),
+                (14, "B", "egin your descent into Gemwhip..."),
                 (16, "I", "nstructions"),
-                (18, "S", "tory Behind Kroz"),
+                (18, "S", "tory Behind Gemwhip"),
             ] {
                 self.col(14, 15);
                 self.gotoxy(28, y);
@@ -461,7 +461,7 @@ impl Return {
                     self.page(4, 32, "THE INSTRUCTIONS", "────────────────", INSTRUCTIONS1);
                     self.page_again(32, "THE INSTRUCTIONS", "────────────────", INSTRUCTIONS2);
                 }
-                b'S' => self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY),
+                b'S' => self.page(13, 28, "THE STORY BEHIND GEMWHIP", "────────────────────────", STORY),
                 _ => {
                     // 'B', and anything else (goto DESCENT)
                     let mut x = 40;
@@ -580,8 +580,8 @@ impl Return {
         self.cur(3);
         self.load_high_scores();
         self.col(9, 9);
-        self.gotoxy(28, 3);
-        self.write("RETURN TO KROZ");
+        self.gotoxy(27, 3);
+        self.write("RETURN TO GEMWHIP");
         self.col(11, 7);
         self.gotoxy(16, 5);
         self.write("NAME");
@@ -688,10 +688,10 @@ impl Return {
             self.d.clrscr();
             if !play_again {
                 self.gotoxy(1, 2);
-                self.writeln("Congratulations for completing RETURN TO KROZ!");
+                self.writeln("Congratulations for completing RETURN TO GEMWHIP!");
             } else {
-                self.gotoxy(16, 2);
-                self.writeln("RETURN TO KROZ");
+                self.gotoxy(15, 2);
+                self.writeln("RETURN TO GEMWHIP");
             }
             self.sign_off();
         }
@@ -703,7 +703,7 @@ impl Return {
         self.clear_keys();
         self.col(16, 31);
         self.bak(self.bb, 0);
-        self.print(10, 1, "YOUR QUEST FOR THE CROWN OF KROZ WAS SUCCESSFUL!");
+        self.print(9, 1, "YOUR QUEST FOR THE CROWN OF GEMWHIP WAS SUCCESSFUL!");
         self.bak(0, 0);
         self.high_score(false);
     }
@@ -1058,19 +1058,19 @@ impl Return {
             }
             48 => {
                 self.col(14, 7);
-                self.write("K");
+                self.write("G");
             }
             49 => {
                 self.col(14, 7);
-                self.write("R");
+                self.write("E");
             }
             50 => {
                 self.col(14, 7);
-                self.write("O");
+                self.write("M");
             }
             51 => {
                 self.col(14, 7);
-                self.write("Z");
+                self.write("S");
             }
             52 | 53 => {
                 self.col(6, 7);
@@ -1442,10 +1442,11 @@ fn val(s: &[u8]) -> i32 {
 }
 
 const INSTRUCTIONS1: &[&str] = &[
-    "   Return to Kroz is a game of exploration and survival.  Your journey will",
+    "   Return to Gemwhip is a game of exploration and survival.  Your journey will",
     " take you through 20 very dangerous chambers, each riddled with diabolical",
     " traps and hideous creatures.   Hidden in the deepest dungeon lies the",
-    " priceless Crown of Kroz--your quest. Use the cursor pad to move 8 directions.",
+    " priceless Crown of Gemwhip--your quest.",
+    " Use the cursor pad to move 8 directions.",
     "   The chambers contain dozens of treasures, spells, traps and other unknowns.",
     " Touching an object for the first time will reveal a little of its identity,",
     " but it will be left to you to decide how best to use it--or avoid it.",
@@ -1463,8 +1464,8 @@ const INSTRUCTIONS1: &[&str] = &[
 ];
 
 const INSTRUCTIONS2: &[&str] = &[
-    "   Return to Kroz will present you with many challenges.  You will venture deep",
-    " underground and probably not make it out alive!",
+    "   Return to Gemwhip will present you with many challenges.  You will venture",
+    " deep underground and probably not make it out alive!",
     "",
     " Hints:  ■ Use your player to touch each new object to find out about it.  When",
     "           you first touch an object a message appears at the bottom of the",
@@ -1481,28 +1482,27 @@ const INSTRUCTIONS2: &[&str] = &[
     " have finished this game on the \"Advanced\" skill level, with over 120 gems and",
     " 60 whips left to spare.  On the \"Novice\" level I can play and win one handed!",
     "   There's many secret tricks in this game that can help you (even on Level 1)",
-    " but even without these hidden maneuvers you can complete Return to Kroz.",
+    " but even without these hidden maneuvers you can complete Return to Gemwhip.",
 ];
 
 const STORY: &[&str] = &[
-    "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
-    " and Kingdom of Kroz) was developed after I spent many hours playing another",
+    "   The original Gemwhip Trilogy (consisting of Caverns, Dungeons and Kingdom of",
+    " Gemwhip) was developed after I spent many hours playing another",
     " explore-the-levels type game titled Rogue.  I never could finish Rogue,",
     " though, because the game relied too much on luck and random occurrences.",
-    "   The name \"Kroz\" is actually Zork (an Infocom text adventure) spelled in",
-    " reverse.  Many players still inquire about this bit of trivia.  The game was",
-    " first designed without predefined level layouts, meaning every level was a",
-    " random placement of creatures and play field objects.  New objects, like",
-    " spells, lava, doors, etc., were added quickly as the first Kroz game took",
-    " shape, including the ability to have predefined level floor plans.",
+    "   The game was first designed without predefined level layouts, meaning every",
+    " level was a random placement of creatures and play field objects.  New",
+    " objects, like spells, lava, doors, etc., were added quickly as the first",
+    " Gemwhip game took shape, including the ability to have predefined level floor",
+    " plans.",
     "   One of my objects was to create a game that wasn't all fast paced action,",
-    " but also included strategy and puzzle solving.  Kingdom of Kroz was entered",
+    " but also included strategy and puzzle solving.  Kingdom of Gemwhip was entered",
     " in a national programming contest in 1988 and took top honors in the game",
     " category, and number two overall (beat out by a spreadsheet program).",
-    "   The latest Kroz Trilogy has been greatly re-designed and re-programmed, but",
-    " the familiar appearance has been mostly maintained.  You will discover new",
+    "   The latest Gemwhip Trilogy has been greatly re-designed and re-programmed,",
+    " but the familiar appearance has been mostly maintained.  You will discover new",
     " dangers, creatures and objects in your adventures below.  Good luck...",
-    "   The latest Kroz game, The Lost Adventures of Kroz, came about as a direct",
-    " result of players requesting more, more, more Kroz!  So I delivered the goods.",
+    "   The latest Gemwhip game, The Lost Adventures, came about as a direct result",
+    " of players requesting more, more, more Gemwhip!  So I delivered the goods.",
 ];
 

@@ -16,7 +16,7 @@ impl Lost {
         self.cur(3);
         self.col(9, 9);
         self.gotoxy(26, 2);
-        self.write("THE LOST ADVENTURES OF KROZ");
+        self.write("GEMWHIP: THE LOST ADVENTURES");
         self.gotoxy(18, 10);
         self.col(15, 7);
         self.write("Is your screen Color or Monochrome (C/M)? C");
@@ -489,19 +489,19 @@ impl Lost {
             }
             48 => {
                 self.col(14, 15);
-                self.write("K");
+                self.write("G");
             }
             49 => {
                 self.col(14, 15);
-                self.write("R");
+                self.write("E");
             }
             50 => {
                 self.col(14, 15);
-                self.write("O");
+                self.write("M");
             }
             51 => {
                 self.col(14, 15);
-                self.write("Z");
+                self.write("S");
             }
             52 | 53 => {
                 self.col(6, 7);
@@ -962,7 +962,7 @@ impl Lost {
         self.flash(4, 25, "You notice a secret message carved into the old tree...");
         self.flash(14, 25, "\"Goodness of Heart Overcomes Adversity.\"");
         self.flash(7, 25, "Reveal that you found this message to Scott Miller...");
-        self.flash(3, 25, "And receive a \"MASTER KROZ CERTIFICATE\" to hang on your wall!!");
+        self.flash(1, 25, "And receive a \"MASTER GEMWHIP CERTIFICATE\" to hang on your wall!!");
         self.flash(12, 25, "Only the first 100 players to report this...");
         self.flash(9, 25, "Will be awarded the certificate.  Congratulations!");
     }
@@ -1031,7 +1031,7 @@ impl Lost {
 
     pub(crate) fn tome_message(&mut self) {
         self.flash(9, 25, "You reach out to grab the Tome--an ancient book...");
-        self.flash(8, 25, "that you hope will reveal the many secrets of Kroz.");
+        self.flash(7, 25, "that you hope will reveal the many secrets of Gemwhip.");
         self.flash(5, 25, "Suddenly, you feel a surge of electricity as you grasp...");
         self.flash(8, 25, "the Tome.  Your skin crawls and your vision blurrs!");
         self.flash(17, 25, "You decide to put the Tome back...");
@@ -1087,8 +1087,8 @@ impl Lost {
             self.d.writeln();
             self.col(14, 15);
             let y = self.d.wherey();
-            self.gotoxy(9, y);
-            self.writeln("THE LOST ADVENTURES OF KROZ -- VOLUME SEVEN OF THE KROZ SERIES");
+            self.gotoxy(7, y);
+            self.writeln("GEMWHIP: THE LOST ADVENTURES -- VOLUME SEVEN OF THE GEMWHIP SERIES");
             self.d.writeln();
             let y = self.d.wherey();
             self.gotoxy(24, y);
@@ -1112,9 +1112,9 @@ impl Lost {
         self.gotoxy(25, 1);
         self.col(4, 7);
         self.bak(1, 0);
-        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
+        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
         self.gotoxy(25, 3);
-        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
+        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
         self.gotoxy(25, 5);
         self.col(15, 15);
         self.write("An Apogee Software Production");
@@ -1123,11 +1123,11 @@ impl Lost {
         self.gotoxy(1, 9);
         self.col(11, 7);
         self.writeln("  Revitalized from the Fountain of Youth you uncovered in your last adventure");
-        self.writeln("  through Kroz,  you decide it's time once again to explore the vast mystical");
-        self.writeln("  kingdom.  From your last journey through the underground world of Kroz, you");
-        self.writeln("  noticed a new tunnel that requires further investigation.  What new mystery");
-        self.writeln("  awaits below?  Your adrenaline level rises as you decend the secret tunnels");
-        self.writeln("               that lead into the heart of Kroz.  One more time...");
+        self.writeln("  through Gemwhip,  you decide it's time once again to explore the vast");
+        self.writeln("  mystical kingdom.  From your last journey through the underground world of");
+        self.writeln("  Gemwhip, you noticed a new tunnel that requires further investigation.  What");
+        self.writeln("  new mystery awaits below?  Your adrenaline level rises as you decend the");
+        self.writeln("     secret tunnels that lead into the heart of Gemwhip.  One more time...");
         self.gotoxy(1, 17);
         self.col(10, 7);
         self.write("         Use the cursor keys to move yourself (");
@@ -1164,7 +1164,7 @@ impl Lost {
                 self.gotoxy(25, 2);
                 let r = self.random(16);
                 self.col(r, 0);
-                self.write(" THE LOST ADVENTURES OF KROZ ");
+                self.write(" GEMWHIP: THE LOST ADVENTURES ");
                 self.delay(50);
                 if self.keypressed() {
                     break;
@@ -1220,7 +1220,7 @@ impl Lost {
             self.gotoxy(25, 2);
             let r = self.random(16);
             self.col(r, 0);
-            self.write(" THE LOST ADVENTURES OF KROZ ");
+            self.write(" GEMWHIP: THE LOST ADVENTURES ");
             self.delay(50);
             if self.keypressed() {
                 break;
@@ -1237,7 +1237,7 @@ impl Lost {
             self.cur(3);
             self.col(15, 9);
             self.gotoxy(26, 2);
-            self.write("THE LOST ADVENTURES OF KROZ");
+            self.write("GEMWHIP: THE LOST ADVENTURES");
             self.gotoxy(17, 4);
             self.col(6, 7);
             self.write("Copyright (c) 1990 Apogee Software Productions");
@@ -1249,9 +1249,9 @@ impl Lost {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (13, "B", "egin your descent into Kroz..."),
+                (13, "B", "egin your descent into Gemwhip..."),
                 (15, "I", "nstructions"),
-                (17, "S", "tory Behind Kroz"),
+                (17, "S", "tory Behind Gemwhip"),
                 (19, "A", "bout the Author"),
             ] {
                 self.col(14, 15);
@@ -1275,8 +1275,8 @@ impl Lost {
             match self.ch.to_ascii_uppercase() {
                 b'I' => self.instructions(),
                 b'S' => {
-                    self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY1);
-                    self.page_again(29, "THE STORY BEHIND KROZ", "─────────────────────", STORY2);
+                    self.page(13, 28, "THE STORY BEHIND GEMWHIP", "────────────────────────", STORY1);
+                    self.page_again(28, "THE STORY BEHIND GEMWHIP", "────────────────────────", STORY2);
                 }
                 b'A' => self.page_no_gap(6, 32, "ABOUT THE AUTHOR", "────────────────", AUTHOR),
                 _ => {
@@ -1379,7 +1379,7 @@ impl Lost {
         self.heading(32, "THE INSTRUCTIONS", "────────────────");
         self.col(15, 7);
         self.writeln("   Here are some brief descriptions of the most common objects that you are");
-        self.writeln(" likely to find in the kingdom of Kroz:");
+        self.writeln(" likely to find in the kingdom of Gemwhip:");
         self.d.writeln();
         self.write("      ");
         self.col(14, 15);
@@ -1450,7 +1450,7 @@ impl Lost {
         self.wc(STAIRS);
         self.col(15, 7);
         self.bak(1, 0);
-        self.writeln(" - stairs take you to the next level deeper in Kroz");
+        self.writeln(" - stairs take you to the next level deeper in Gemwhip");
         self.d.writeln();
         self.writeln("   There are dozens and dozens of other objects to discover.  The best way");
         self.writeln(" to learn the usefulness of any new object is to touch it and read the brief");
@@ -1531,7 +1531,7 @@ const MISCELLANEOUS: &[&str] = &[
     "  ■ Hidden in many locations throughout this game is a secret message that",
     "    you might find.  If you are one of the first 100 players to find this",
     "    message you can report it to Apogee Software (attention:  Scott Miller)",
-    "    for a \"Master Kroz Adventurer\" certificate.  Only registered players can",
+    "    for a \"Master Gemwhip Adventurer\" certificate.  Only registered players can",
     "    qualify for this contest.  The message will be obvious if you find it!",
     "",
     "  ■ You can now save three different levels during a single game.  When you",
@@ -1549,54 +1549,54 @@ const MISCELLANEOUS: &[&str] = &[
 ];
 
 const STORY1: &[&str] = &[
-    "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
-    " and Kingdom of Kroz) was developed after I spent many hours playing another",
+    "   The original Gemwhip Trilogy (consisting of Caverns, Dungeons and Kingdom of",
+    " Gemwhip) was developed after I spent many hours playing another",
     " explore-the-levels type game titled Rogue.  I never could finish Rogue,",
     " though, because the game relied too much on luck and random occurrences.",
-    "   The name \"Kroz\" is actually Zork (an Infocom text adventure) spelled in",
-    " reverse.  Many players still inquire about this bit of trivia.  The game was",
-    " first designed without predefined level layouts, meaning every level was a",
-    " random placement of creatures and play field objects.  New objects, like",
-    " spells, lava, doors, etc., were added quickly as the first Kroz game took",
-    " shape, including the ability to have predefined level floor plans.",
+    "   The game was first designed without predefined level layouts, meaning every",
+    " level was a random placement of creatures and play field objects.  New",
+    " objects, like spells, lava, doors, etc., were added quickly as the first",
+    " Gemwhip game took shape, including the ability to have predefined level floor",
+    " plans.",
     "   My main objective was to create a game that wasn't all fast paced action,",
-    " but also included strategy and puzzle solving.  Kingdom of Kroz was entered",
+    " but also included strategy and puzzle solving.  Kingdom of Gemwhip was entered",
     " in a national programming contest in 1988 and took top honors in the game",
     " category, and number two overall (beaten by a spreadsheet program.)",
-    "   The latest Kroz games have been greatly re-designed and re-programmed, but",
-    " the familiar appearance has been mostly maintained.  You will discover new",
+    "   The latest Gemwhip games have been greatly re-designed and re-programmed,",
+    " but the familiar appearance has been mostly maintained.  You will discover new",
     " dangers, creatures and objects in your adventures below.",
-    "   Thanks to all the players of Kroz who contributed dozens of suggestions,",
-    " ideas and improvements that were incorporated in later versions of Kroz.",
+    "   Thanks to all the players of Gemwhip who contributed dozens of suggestions,",
+    " ideas and improvements that were incorporated in later versions of Gemwhip.",
 ];
 
 const STORY2: &[&str] = &[
-    "   Kroz is a hobby that's gotten out of control!",
-    "   Kroz is truly a phenomenon in the user-supported software market.  The",
-    " overwhelming success of the original Kroz games was completely unexpected.",
+    "   Gemwhip is a hobby that's gotten out of control!",
+    "   Gemwhip is truly a phenomenon in the user-supported software market.  The",
+    " overwhelming success of the original Gemwhip games was completely unexpected.",
     " Most (probably 99%) of all \"shareware\" games are not profitable for their",
     " creator.  This is a well-known fact among the community of shareware game",
     " authors, and one that I've verified by speaking to many other games de-",
     " signers.  Most people simply don't register games.",
-    "   Through my research the Kroz games are the only user-supported games that",
+    "   Through my research the Gemwhip games are the only user-supported games that",
     " generate a substantial amount of registrations and orders for it's creator,",
     " namely, Scott Miller (me).  I don't know what cord I've struck with players,",
     " but everyday I receive fascinating and appreciative letters from players",
-    " telling me how much they enjoy the Kroz games.",
-    "   Thanks to Kroz I now know what a mutual fund is, but on the downside my",
+    " telling me how much they enjoy the Gemwhip games.",
+    "   Thanks to Gemwhip I now know what a mutual fund is, but on the downside my",
     " taxes require a book two inches thick to figure out.",
-    "   Will Kroz ever end?  I thought that THE FINAL CRUSADE would be the closing",
-    " chapter--but a flood of letters demanding more proved that I'm a pushover.",
-    " I guess as long as the letters keep coming, I'll continue to make Kroz games.",
-    " After all, Kroz is like my second home now, one that I like to visit often...",
+    "   Will Gemwhip ever end?  I thought that THE FINAL CRUSADE would be the",
+    " closing chapter--but a flood of letters demanding more proved that I'm a",
+    " pushover.  I guess as long as the letters keep coming, I'll continue to make",
+    " Gemwhip games.  After all, Gemwhip is like my second home now, one that I like",
+    " to visit often...",
     "                                                        -- Scott Miller",
 ];
 
 const AUTHOR: &[&str] = &[
-    "   Scott Miller, the creator of all the Kroz games, along with Supernova, Trek",
-    " Trivia and Beyond the Titanic (all shareware games) began programming in high",
-    " school in 1975.  Since then he's created over 100 games and has had dozens",
-    " publishered by BIG BLUE DISK, I.B.Magazette and Keypunch Software.",
+    "   Scott Miller, the creator of all the Gemwhip games, along with Supernova,",
+    " Trek Trivia and Beyond the Titanic (all shareware games) began programming in",
+    " high school in 1975.  Since then he's created over 100 games and has had",
+    " dozens publishered by BIG BLUE DISK, I.B.Magazette and Keypunch Software.",
     "",
     "   For over three years he wrote two weekly computer columns for the Dallas",
     " Morning News, one of the nation's largest newspapers.  He also co-authored",
@@ -1611,6 +1611,6 @@ const AUTHOR: &[&str] = &[
     "",
     "   Scott creates all Apogee Software programs on an AST Premium 80386 (20 Mhz)",
     " equipped with VGA graphics, a NEC MultiSync II and an HP LaserJet series II.",
-    " The cost to market each Kroz game to the many shareware libraries and BBS's",
+    " The cost to market each Gemwhip game to the many shareware libraries and BBS's",
     " is over $2000 per game.  All of the appreciative letters make it worth it!",
 ];

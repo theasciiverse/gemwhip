@@ -550,7 +550,7 @@ impl Crusade {
                     self.nosound();
                     self.score += 1000;
                     self.update_info();
-                    self.flash(17, 25, "Super Kroz Bonus -- 10,000 points!");
+                    self.flash(16, 25, "Super Gemwhip Bonus -- 10,000 points!");
                 }
             }
             // OWalls
@@ -658,13 +658,13 @@ impl Crusade {
         self.nosound();
         self.keep_i_vars(); // SAVE/RESTORE VARIABLES
         if self.level == 20 || self.level == 25 {
-            self.flash(9, 25, "You've finally reached the deepest chamber of Kroz!");
+            self.flash(8, 25, "You've finally reached the deepest chamber of Gemwhip!");
         } else {
             self.flash(17, 25, "Press any key to begin this level.");
         }
     }
 
-    /// The stairs of level 25: out of Kroz, the treasure counted, the end.
+    /// The stairs of level 25: out of Gemwhip, the treasure counted, the end.
     fn end_routine(&mut self) {
         log::info!("the end routine, score {}", self.score);
         self.foot_step();
@@ -704,7 +704,7 @@ impl Crusade {
         self.bak(2, 7);
         self.wc(STAIRS);
         self.restore_border();
-        self.flash(14, 25, "You are magically transported from Kroz!");
+        self.flash(13, 25, "You are magically transported from Gemwhip!");
         self.clear_keys();
         self.col(15, 15);
         self.bak(0, 0);
@@ -765,16 +765,16 @@ impl Crusade {
         self.d.window(2, 2, 65, 24);
         self.d.clrscr();
         self.col(14, 9);
-        self.gotoxy(25, 2);
-        self.writeln("THE END OF KROZ?");
-        self.gotoxy(25, 3);
-        self.writeln("────────────────");
+        self.gotoxy(24, 2);
+        self.writeln("THE END OF GEMWHIP?");
+        self.gotoxy(24, 3);
+        self.writeln("───────────────────");
         self.d.writeln();
         self.col(15, 7);
-        self.writeln("   As you were magically lifted from the lower depths of Kroz");
-        self.writeln(" you noticed a possible new tunnel.  You make a mental note");
-        self.writeln(" to look into this matter at a later time.  You realize");
-        self.writeln(" no one else could survive the kingdom of Kroz--which means");
+        self.writeln("   As you were magically lifted from the lower depths of");
+        self.writeln(" Gemwhip you noticed a possible new tunnel.  You make a mental");
+        self.writeln(" note to look into this matter at a later time.  You realize no");
+        self.writeln(" one else could survive the kingdom of Gemwhip--which means");
         self.writeln(" it's up to you!  (It's a tough job, but it's a living.)");
         self.d.writeln();
         self.writeln("   Meanwhile, you drink from the the cup of water you collected");
@@ -782,7 +782,7 @@ impl Crusade {
         self.writeln(" body.  You feel young again.  Vibrant and charged with energy");
         self.writeln(" you head back to your village hut to examine the findings from");
         self.writeln(" this latest expedition--and to plot out your next journey into");
-        self.writeln(" the vast underground of Kroz.");
+        self.writeln(" the vast underground of Gemwhip.");
         self.d.writeln();
         self.writeln("   Afterall, you can't keep a good adventurer down! (Or up?)");
         self.d.writeln();

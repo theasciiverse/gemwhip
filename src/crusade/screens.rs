@@ -129,7 +129,7 @@ impl Crusade {
         self.cur(3);
         self.col(9, 9);
         self.gotoxy(27, 3);
-        self.write("THE FINAL CRUSADE OF KROZ");
+        self.write("GEMWHIP: THE FINAL CRUSADE");
         self.gotoxy(18, 10);
         self.col(15, 7);
         self.write("Is your screen Color or Monochrome (C/M)? C");
@@ -300,7 +300,7 @@ impl Crusade {
             self.gotoxy(26, 2);
             let r = self.random(16);
             self.col(r, 0);
-            self.write(" THE FINAL CRUSADE OF KROZ ");
+            self.write(" GEMWHIP: THE FINAL CRUSADE ");
             self.delay(50);
             if self.keypressed() {
                 break;
@@ -318,9 +318,9 @@ impl Crusade {
         self.gotoxy(26, 1);
         self.col(4, 7);
         self.bak(1, 0);
-        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
+        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
         self.gotoxy(26, 3);
-        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
+        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
         self.gotoxy(25, 5);
         self.col(15, 15);
         self.write("An Apogee Software Production");
@@ -328,12 +328,12 @@ impl Crusade {
         self.write("Created by Scott Miller");
         self.gotoxy(1, 9);
         self.col(11, 7);
-        self.writeln("  Battered and worn from your last adventures in the vast kingdom of Kroz you");
-        self.writeln("  have decided to venture the underground just one last time.  Secret writing");
-        self.writeln("  reveals the presence of the most fantastic treasure of all waiting beneath.");
-        self.writeln("  So,  once again you grab your whip and crawl through the secret passageway.");
-        self.writeln("  Can you survive? Will the many traps and creatures finally take their toll?");
-        self.writeln("            In your heart you know you must go on, one last time...");
+        self.writeln("  Battered and worn from your last adventures in the vast kingdom of Gemwhip");
+        self.writeln("  you have decided to venture the underground just one last time.  Secret");
+        self.writeln("  writing reveals the presence of the most fantastic treasure of all waiting");
+        self.writeln("  beneath.  So,  once again you grab your whip and crawl through the secret");
+        self.writeln("  passageway.  Can you survive? Will the many traps and creatures finally take");
+        self.writeln("      their toll?  In your heart you know you must go on, one last time...");
         self.gotoxy(1, 17);
         self.col(10, 7);
         self.write("         Use the cursor keys to move yourself (");
@@ -426,21 +426,21 @@ impl Crusade {
             self.cur(3);
             self.col(15, 9);
             self.gotoxy(27, 2);
-            self.write("THE FINAL CRUSADE OF KROZ");
+            self.write("GEMWHIP: THE FINAL CRUSADE");
             self.gotoxy(17, 4);
             self.col(6, 7);
             self.write("Copyright (c) 1990 Apogee Software Productions");
-            self.gotoxy(6, 6);
-            self.write("Version 1.0 -- Volume III of the Super Kroz Trilogy by Scott Miller");
+            self.gotoxy(5, 6);
+            self.write("Version 1.0 -- Volume III of the Super Gemwhip Trilogy by Scott Miller");
             self.gotoxy(1, 8);
             self.col(4, 7);
             for _ in 1..=80 {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (14, "B", "egin your descent into Kroz..."),
+                (14, "B", "egin your descent into Gemwhip..."),
                 (16, "I", "nstructions"),
-                (18, "S", "tory Behind Kroz"),
+                (18, "S", "tory Behind Gemwhip"),
             ] {
                 self.col(14, 15);
                 self.gotoxy(28, y);
@@ -476,7 +476,7 @@ impl Crusade {
                     }
                     self.flash(27, 25, "Press any key to continue.");
                 }
-                b'S' => self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY),
+                b'S' => self.page(13, 28, "THE STORY BEHIND GEMWHIP", "────────────────────────", STORY),
                 _ => {
                     // 'B', and every other key by `goto DESCENT`
                     let mut x = 40;
@@ -588,7 +588,7 @@ impl Crusade {
         self.load_high_scores();
         self.col(9, 9);
         self.gotoxy(22, 3);
-        self.write("THE FINAL CRUSADE OF KROZ");
+        self.write("GEMWHIP: THE FINAL CRUSADE");
         self.col(11, 7);
         self.gotoxy(16, 5);
         self.write("NAME");
@@ -696,10 +696,10 @@ impl Crusade {
             self.d.clrscr();
             if !play_again {
                 self.gotoxy(1, 2);
-                self.writeln("You've completed THE FINAL CRUSADE OF KROZ!");
+                self.writeln("You've completed GEMWHIP: THE FINAL CRUSADE!");
             } else {
                 self.gotoxy(17, 2);
-                self.writeln("THE FINAL CRUSADE OF KROZ");
+                self.writeln("GEMWHIP: THE FINAL CRUSADE");
             }
             self.sign_off();
         }
@@ -1072,10 +1072,10 @@ impl Crusade {
                 self.col(31, 23);
                 self.wc(STATUE);
             }
-            48 => self.letter(b'K'),
-            49 => self.letter(b'R'),
-            50 => self.letter(b'O'),
-            51 => self.letter(b'Z'),
+            48 => self.letter(b'G'),
+            49 => self.letter(b'E'),
+            50 => self.letter(b'M'),
+            51 => self.letter(b'S'),
             52 | 53 => {
                 self.col(6, 7);
                 self.wc(WALL);
@@ -1121,7 +1121,7 @@ impl Crusade {
         }
     }
 
-    /// The bonus letters K, R, O and Z.
+    /// The bonus letters, G, E, M and S here (K, R, O and Z in the original).
     fn letter(&mut self, c: u8) {
         self.col(14, 7);
         self.wc(c);
@@ -1479,7 +1479,7 @@ fn val(s: &[u8]) -> i32 {
 }
 
 const INSTRUCTIONS1: &[&str] = &[
-    "   Crusade of Kroz is a game of exploration and survival.  Your journey will",
+    "   The Final Crusade is a game of exploration and survival.  Your journey will",
     " take you through 20 very dangerous chambers, each riddled with diabolical",
     " traps and hideous creatures.   Hidden in the deepest chamber lies the",
     " a hidden treasure of immense value. Use the cursor pad to move 8 directions.",
@@ -1500,8 +1500,8 @@ const INSTRUCTIONS1: &[&str] = &[
 ];
 
 const INSTRUCTIONS2: &[&str] = &[
-    "   Crusade of Kroz will present you with many challenges. You will venture deep",
-    " underground and probably not make it out alive!",
+    "   The Final Crusade will present you with many challenges. You will venture",
+    " deep underground and probably not make it out alive!",
     "",
     " Hints:  * Don't forget to use the Home, End, PgUp, and PgDn keys to move your",
     "           on-screen character diagonally (along with the marked cursor keys).",
@@ -1518,28 +1518,27 @@ const INSTRUCTIONS2: &[&str] = &[
     " have finished this game on the \"Advanced\" skill level, with over 90 gems and",
     " 35 whips left to spare.  On the \"Novice\" level I can play and win one handed!",
     "   There's many secret tricks in this game that can help you, but even",
-    " without these hidden maneuvers you can complete The Final Crusade of Kroz.",
+    " without these hidden maneuvers you can complete Gemwhip: The Final Crusade.",
 ];
 
 const STORY: &[&str] = &[
-    "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
-    " and Kingdom of Kroz) was developed after I spent many hours playing another",
+    "   The original Gemwhip Trilogy (consisting of Caverns, Dungeons and Kingdom of",
+    " Gemwhip) was developed after I spent many hours playing another",
     " explore-the-levels type game titled Rogue.  I never could finish Rogue,",
     " though, because the game relied too much on luck and random occurrences.",
-    "   The name \"Kroz\" is actually Zork (an Infocom text adventure) spelled in",
-    " reverse.  Many players still inquire about this bit of trivia.  The game was",
-    " first designed without predefined level layouts, meaning every level was a",
-    " random placement of creatures and play field objects.  New objects, like",
-    " spells, lava, doors, etc., were added quickly as the first Kroz game took",
-    " shape, including the ability to have predefined level floor plans.",
+    "   The game was first designed without predefined level layouts, meaning every",
+    " level was a random placement of creatures and play field objects.  New",
+    " objects, like spells, lava, doors, etc., were added quickly as the first",
+    " Gemwhip game took shape, including the ability to have predefined level floor",
+    " plans.",
     "   One of my objects was to create a game that wasn't all fast paced action,",
-    " but also included strategy and puzzle solving.  Kingdom of Kroz was entered",
+    " but also included strategy and puzzle solving.  Kingdom of Gemwhip was entered",
     " in a national programming contest in 1988 and took top honors in the game",
     " category, and number two overall (beat out by a spreadsheet program).",
-    "   The latest Kroz Trilogy has been greatly re-designed and re-programmed, but",
-    " the familiar appearance has been mostly maintained.  You will discover new",
+    "   The latest Gemwhip Trilogy has been greatly re-designed and re-programmed,",
+    " but the familiar appearance has been mostly maintained.  You will discover new",
     " dangers, creatures and objects in your adventures below.  Good luck...",
-    "   Thanks to Terry Nagy, who spent countless hours play testing all six Kroz",
+    "   Thanks to Terry Nagy, who spent countless hours play testing all six Gemwhip",
     " games, and donated many valuable ideas. (Blame him for the game's difficulty!)",
 ];
 
