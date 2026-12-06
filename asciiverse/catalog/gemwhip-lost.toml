@@ -1,0 +1,52 @@
+schema_version = 1
+id = "gemwhip-lost"
+kind = "game"
+title = "Gemwhip: The Lost Adventures"
+description = "Seventy-five chambers of gems, whips, teleports and monsters stand between you and the Sacred Tome, in the biggest of Scott Miller's Gemwhip games."
+year = 1990
+old = true
+# every source file: GPL version 2 or (at your option) any later version
+license = "GPL-2.0-or-later"
+repo = "theasciiverse/gemwhip"
+collection = "gemwhip"
+provenance = "Scott Miller wrote this game in 1990 as the seventh of his series for Apogee, after the letters kept asking for more; Apogee released its Turbo Pascal source in 2009."
+changes = "PATCHES.md"
+topics = ["arcade", "adventure", "classic", "dos", "apogee", "shareware", "gamepad", "rust"]
+genre = "action"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# Scott Miller's Turbo Pascal, released by Apogee on 2009-03-20
+[upstream]
+name = "Scott Miller"
+url = "https://github.com/tangentforks/kroz"
+
+# the archive holds gemwhip-lost; its levels are compiled in. Saves and high scores
+# go to $XDG_STATE_HOME/gemwhip-lost (~/.local/state/gemwhip-lost, %LOCALAPPDATA%\gemwhip-lost)
+[exec]
+game = "gemwhip-lost"
+args = []
+
+# the PC's 80x25 text screen, drawn whole in the middle of the terminal
+[min_terminal]
+cols = 80
+rows = 25
+
+# CGA colours (exact on truecolor terminals), PC speaker through ALSA and
+# gamepads through udev on Linux
+[requires]
+utf8 = true
+color = "basic"
+mouse = false
+gamepad = true
+system_deps = ["libasound2", "libudev1"]
+
+# 100x30 (asciiverse/record-preview.sh gemwhip-lost): the logo, then level 3 restored from a save, with a crowd of creatures closing in and the whip clearing them
+[media]
+cast = "asciiverse/gemwhip-lost.cast"
+thumbnail_at = 30.0
+
+[release]
+source = "github"

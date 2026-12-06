@@ -1,33 +1,33 @@
-# The Kroz ports
+# Gemwhip
 
 **You are an archaeologist with a whip, a pocket of gems and no sense of
 self-preservation. Somewhere below lies the treasure. Everything in
 between wants your gems.**
 
-Kroz is the game that made Apogee: Scott Miller's arcade adventures in the
-IBM PC's text mode, every chamber drawn in the sixteen colours and line
-characters of an 80x25 screen. Red creatures shuffle towards you, green
-ones hurry, blue ones fly, and each one that reaches you takes gems from
-your pouch; with no gems left, it takes your life. Your whip cracks in all
-eight directions at once. Teleport scrolls throw you somewhere random,
-which is sometimes better. Touch anything new and a line at the bottom of
-the screen tells you a little about it, and the rest you learn the hard
-way: lava, pits, quaking floors, walls that close in, forests that grow
-while you watch, tablets with riddles on them, and on some levels a
-magical gravity that pulls you down the screen.
+Gemwhip is Scott Miller's series of arcade adventures for Apogee, played
+in the IBM PC's text mode, every chamber drawn in the sixteen colours and
+line characters of an 80x25 screen. Red creatures shuffle towards you,
+green ones hurry, blue ones fly, and each one that reaches you takes gems
+from your pouch; with no gems left, it takes your life. Your whip cracks
+in all eight directions at once. Teleport scrolls throw you somewhere
+random, which is sometimes better. Touch anything new and a line at the
+bottom of the screen tells you a little about it, and the rest you learn
+the hard way: lava, pits, quaking floors, walls that close in, forests
+that grow while you watch, tablets with riddles on them, and on some
+levels a magical gravity that pulls you down the screen.
 
 This repository brings four of them to today's terminals, translated line
 for line from Scott Miller's Turbo Pascal, so they play, look and sound as
 they did on a 1990 PC:
 
-- **The Lost Adventures of Kroz** (`lost-kroz`, 1990): seventy-five
-  chambers down to the Sacred Tome of Kroz, the biggest Kroz of all
-- **Return to Kroz** (`return-kroz`, 1989): twenty chambers and the Crown
-  of Kroz, the first of the Super Kroz Trilogy
-- **Temple of Kroz** (`temple-kroz`, 1989): twenty more, and the Holy Grail
-  waiting beyond the lava
-- **The Final Crusade of Kroz** (`crusade-kroz`, 1990): one last descent,
-  twenty-five chambers down to the Fountain of Youth
+- **Gemwhip: The Lost Adventures** (`gemwhip-lost`, 1990): seventy-five
+  chambers down to the Sacred Tome, the biggest of them all
+- **Return to Gemwhip** (`gemwhip-return`, 1989): twenty chambers and the
+  Crown, the first of the Super Gemwhip Trilogy
+- **Temple of Gemwhip** (`gemwhip-temple`, 1989): twenty more, and the
+  Holy Grail waiting beyond the lava
+- **Gemwhip: The Final Crusade** (`gemwhip-crusade`, 1990): one last
+  descent, twenty-five chambers down to the Fountain of Youth
 
 ## Controls
 
@@ -49,26 +49,25 @@ more forgiving pace.
 
 ## Running
 
-`lost-kroz`, `return-kroz`, `temple-kroz` and `crusade-kroz`, in a terminal
-of at least 80x25. `--mute` turns the PC speaker off. Saves and high
-scores go in `$XDG_STATE_HOME/<id>` (`~/.local/state/<id>`), in
-`~/Library/Application Support/<id>` on macOS and `%LOCALAPPDATA%\<id>` on
-Windows; `KROZ_STATE_DIR` puts them somewhere else. `RUST_LOG=debug
-lost-kroz 2>lost-kroz.log` writes a session log.
+`gemwhip-lost`, `gemwhip-return`, `gemwhip-temple` and `gemwhip-crusade`,
+in a terminal of at least 80x25. `--mute` turns the PC speaker off. Saves
+and high scores go in `$XDG_STATE_HOME/<id>` (`~/.local/state/<id>`), in
+`~/Library/Application Support/<id>` on macOS and `%LOCALAPPDATA%\<id>`
+on Windows; `GEMWHIP_STATE_DIR` puts them somewhere else.
+`RUST_LOG=debug gemwhip-lost 2>gemwhip-lost.log` writes a session log.
 
 ## History
 
-Scott Miller wrote Kingdom of Kroz in Turbo Pascal in 1987, after hours of
-Rogue that he could never finish because it leaned too much on luck. The
-name is Zork spelled backwards. Kingdom won a national programming contest
-as the best game, Caverns and Dungeons of Kroz followed, and the three were
-the first games Miller sold by his "Apogee model": give away the first
-episode, sell the rest by mail. They sold so well that he wrote a second
-trilogy, Super Kroz, in 1989 and 1990, and then, when the letters kept
-coming, The Lost Adventures of Kroz. Apogee went on to Commander Keen,
-Duke Nukem and Wolfenstein 3D. On 20 March 2009 Apogee released the Kroz
-source code, as much as was found on Scott Miller's old floppy discs,
-under the GNU GPL.
+Scott Miller wrote the first of these games in Turbo Pascal in 1987,
+after hours of Rogue that he could never finish because it leaned too
+much on luck. Its first game won a national programming contest as the
+best game, and the first trilogy was the first thing Miller sold by his
+"Apogee model": give away the first episode, sell the rest by mail. They
+sold so well that he wrote a second trilogy in 1989 and 1990, and then,
+when the letters kept coming, The Lost Adventures. Apogee went on to
+Commander Keen, Duke Nukem and Wolfenstein 3D. On 20 March 2009 Apogee
+released the games' source code, as much as was found on Scott Miller's
+old floppy discs, under the GNU GPL.
 
 ## How this port works
 
@@ -86,14 +85,47 @@ CGA's colours and turns keys into BIOS keys; `src/audio.rs` plays the
 speaker as a square wave.
 
 `source/` is Apogee's release as it came; `PATCHES.md` lists where the
-port differs from the DOS games.
+port differs from the DOS games on today's terminals.
 
     cargo build --release
     cargo test --release
 
+## Changes from the 1990 originals
+
+Beyond what a terminal of today needs (`PATCHES.md`), these are the
+changes to the games themselves, one commit each:
+
+- **The 1990 order and registration screens are cut** (`5ee7036`): the
+  "how to register" screen before the menu and at sign-off, the menu's
+  marketing and other-games pages, the notice about shareware libraries,
+  the adverts for other games on the sign-off screen, Return's reminder
+  before level 12, the "coming soon" adverts at the ends of The Lost
+  Adventures and The Final Crusade, and the instructions' line about the
+  registered users' hint sheet, with the prices, the 1990 address and
+  phone and the requests for cheques in them. The menus close up around
+  the items that are left; story, instructions, help and About the
+  Author stay.
+- **New ids and binaries** (`6215fc7`): `gemwhip-lost`,
+  `gemwhip-return`, `gemwhip-temple` and `gemwhip-crusade`, with state
+  folders of the same names and `GEMWHIP_STATE_DIR`.
+- **The series is called Gemwhip in the games** (`7738f48`): titles,
+  menus, story and help pages, messages, endings, high score tables and
+  the sign-off, rewrapped where the longer name needs it; the Story
+  pages drop the sentence about where the old name came from. The bonus
+  letters are G, E, M and S, collected in order as before. The floor
+  plans that spell the name are swapped as the level files are loaded
+  (`src/names.rs`), each row keeping its length: the extra letters take
+  the wall cells beside the words, and where there are none a word or
+  one or two floor cells (listed in the file). `source/` is unchanged.
+- **The Lost Adventures' title logo spells GEMWHIP** (`acc639b`), in the
+  original's block letters and shading, without the registered mark.
+
+Levels, rules, timing, sounds and the rest of the text are as Scott
+Miller wrote them.
+
 ## Credits
 
-- The Kroz games: Scott Miller, Apogee Software, 1987 to 1990
+- The games: Scott Miller, Apogee Software, 1987 to 1990
 - Source release: Apogee Software, prepared by Joe Siegler, 2009
 - Rust port: Asciiverse
 - License: GNU GPL version 2 or later (`LICENSE`, the release's `GNU.TXT`)

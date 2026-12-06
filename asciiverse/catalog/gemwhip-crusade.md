@@ -15,6 +15,7 @@ They will try. Red creatures take one gem, green ones two, blue ones three, and 
 - **Arrows**: move; **Home**, **PgUp**, **End**, **PgDn**: move diagonally (or **U I O J K N M ,**)
 - **W**: whip; **T**: teleport
 - **S**: save; **R**: restore; **P**: pause; **Q** or **Esc**: quit
+- **-**: no more messages about new objects; **+**: bring them back
 - Gamepad: stick or d-pad moves, **A** whips, **B** teleports, **Start** pauses
 
 ## Options
@@ -23,11 +24,11 @@ They will try. Red creatures take one gem, green ones two, blue ones three, and 
 
 ## History
 
-Scott Miller made Kroz after hours of Rogue, a game he could never finish because it leaned too much on luck; the name is Zork spelled backwards. His Kroz Trilogy (Kingdom, Caverns and Dungeons of Kroz) was such a surprise success, and the letters asking for more so many, that he built a second, the Super Kroz Trilogy, "revamped and greatly improved". Apogee went on to Commander Keen, Duke Nukem and Wolfenstein 3D, and in 2009 released the Kroz source code. This is that code, translated from Turbo Pascal line for line: the same chambers, the same creatures, the same bleeps and buzzes from the PC speaker, at the pace of a 386 or, if you ask for "slow", of an XT. The Final Crusade of Kroz, in 1990, was meant to close the story. It did not quite: the letters kept coming, and Scott Miller wrote The Lost Adventures of Kroz.
+Scott Miller wrote the first of these games in 1987, after long nights of Rogue, a game he could never finish because it leaned too much on luck. He wanted one with strategy and puzzles as well as action, and its first game won a national programming contest in 1988. That first trilogy was also the first thing Apogee sold the shareware way: play the first game free, order the rest by mail. It sold so well, and the letters asking for more kept coming in such numbers, that he built a second trilogy, "revamped and greatly improved", and then a seventh volume. Apogee went on to Commander Keen, Duke Nukem and Wolfenstein 3D, and in 2009 released the games' source code under the GPL. This is that code, translated from Turbo Pascal line for line: the same chambers, the same creatures, the same bleeps and buzzes from the PC speaker, at the pace of a 386 or, if you ask for "slow", of an XT. The Final Crusade, in 1990, was meant to close the story. It did not quite: the letters kept coming, and Scott Miller wrote The Lost Adventures.
 
 ## Credits
 
-- The Final Crusade of Kroz: Scott Miller, Apogee Software, 1990
-- Part of the Kroz collection with The Lost Adventures of Kroz, Return to Kroz and Temple of Kroz
+- Game: Scott Miller, Apogee Software, 1990
+- Part of the Gemwhip collection with Gemwhip: The Lost Adventures, Return to Gemwhip and Temple of Gemwhip
 - Port: Asciiverse
 - License: GPL-2.0-or-later

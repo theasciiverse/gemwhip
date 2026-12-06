@@ -1,7 +1,9 @@
 # Where the ports differ from the DOS games
 
 The games are translated line for line; these are the places where a
-terminal of today needed something else.
+terminal of today needed something else. The changes to the games
+themselves (the series name, the order screens) are in the README,
+"Changes from the 1990 originals".
 
 - **Screen:** the 80x25 text screen is drawn in the middle of the terminal
   in the CGA's colours (exact colours on a truecolor terminal, the

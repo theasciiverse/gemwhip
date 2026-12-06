@@ -1,29 +1,36 @@
-# kroz-ports
+# gemwhip
 
-Scott Miller's Kroz games (Apogee, 1987 to 1990) translated line for line
-from their Turbo Pascal source (Apogee's GPL release of 2009-03-20, in
-`source/`, first commit, tag `source-2009-03-20`) to Rust + Ratatui, one
-binary per game, for the Asciiverse catalog. Repo theasciiverse/kroz-ports
-(private until David runs go-public). Job 13 of 2026-11-16, done on rover
-2026-12-06 (`~/code/ASSIGNMENTS-2026-12-06-backlog.md`).
+Scott Miller's games for Apogee (1987 to 1990, first released as Kroz,
+Apogee's registered trademark; here the series is Gemwhip, David
+2026-12-06) translated line for line from their Turbo Pascal source
+(Apogee's GPL release of 2009-03-20, in `source/`, first commit, tag
+`source-2009-03-20`) to Rust + Ratatui, one binary per game, for the
+Asciiverse catalog. Repo theasciiverse/gemwhip (renamed from kroz-ports
+2026-12-06; private until David runs go-public). Job 13 of 2026-11-16,
+done on rover 2026-12-06 (`~/code/ASSIGNMENTS-2026-12-06-backlog.md`).
 
 ## Games
 
-| id (working) | Game | Source folder | Module |
+| id | Game | Source folder | Module |
 |---|---|---|---|
-| `lost-kroz` | The Lost Adventures of Kroz (1990, 75 levels) | `source/LOSTKROZ/MASTER` | `src/lost/` |
-| `return-kroz` | Return to Kroz (1989, 20 levels) | `source/SUPERKZ/RETURN` | `src/returnk/` |
-| `temple-kroz` | Temple of Kroz (1989, 20 levels) | `source/SUPERKZ/TEMPLE` | `src/temple/` |
-| `crusade-kroz` | The Final Crusade of Kroz (1990, 25 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
+| `gemwhip-lost` | Gemwhip: The Lost Adventures (1990, 75 levels) | `source/LOSTKROZ/MASTER` | `src/lost/` |
+| `gemwhip-return` | Return to Gemwhip (1989, 20 levels) | `source/SUPERKZ/RETURN` | `src/returnk/` |
+| `gemwhip-temple` | Temple of Gemwhip (1989, 20 levels) | `source/SUPERKZ/TEMPLE` | `src/temple/` |
+| `gemwhip-crusade` | Gemwhip: The Final Crusade (1990, 25 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
 
-Why these folders: `UPSTREAM.md`. The Kroz Trilogy (Kingdom, Caverns,
-Dungeons) is in `source/KROZTRLI` too, not ported yet.
+Collection `gemwhip` in hub. Why these folders: `UPSTREAM.md`. The first
+trilogy (Kingdom, Caverns, Dungeons) is in `source/KROZTRLI` too, not
+ported yet.
 
-## Names: David decides
+## Names
 
-"Kroz" is a registered trademark of Apogee. The ids and titles are working
-names. Store drafts are in `asciiverse/catalog/` and are NOT in hub until
-David has chosen the titles; then rename ids, binaries, files and text.
+The old name never shows in play, on the store pages or in the README
+(the precedent of hub's aftershock and freedoom pages). In the games the
+swap is in our Rust strings; the floor plans that spell it are swapped
+as the level files load (`src/names.rs`), `source/` stays untouched. The
+bonus letters are G E M S. The README's "Changes from the 1990
+originals" lists each kind of change with its commit; add to it when a
+change to the games' content is made.
 
 ## How it is built
 
@@ -36,7 +43,8 @@ David has chosen the titles; then rename ids, binaries, files and text.
   `Define_Levels` straight from the `.LEV` sources (include_bytes!).
 - `src/front.rs`: terminal, centred 80x25, CGA colours, border, keys to
   BIOS keys, gamepad; `src/audio.rs`: square wave speaker (rodio).
-- `src/state.rs`: `$XDG_STATE_HOME/<id>`; `None` under cfg(test).
+- `src/state.rs`: `$XDG_STATE_HOME/<id>` (`GEMWHIP_STATE_DIR` overrides);
+  `None` under cfg(test).
 - Each game module keeps the Pascal's names and order.
 
 ## Rules
@@ -47,19 +55,21 @@ David has chosen the titles; then rename ids, binaries, files and text.
   script runs out.
 - No em or en dashes. Commits as David with the Co-Authored-By line.
 - Release: `.github/workflows/release.yml`, tags `vX.Y.Z` matching
-  Cargo.toml, Rust pinned to 1.93.1, macos-15 and macos-15-intel.
-- Previews: `asciiverse/record-preview.sh <id>` (KROZ_SAVE and KROZ_WALK
-  set the start and the moves; see the script).
+  Cargo.toml, Rust pinned to 1.93.1, macos-15 and macos-15-intel; 25
+  assets (4 games x 6 targets + SHA256SUMS).
+- Previews: `asciiverse/record-preview.sh <id>` (GEMWHIP_SAVE and
+  GEMWHIP_WALK set the start and the moves; see the script).
+- Store pages: `asciiverse/catalog/`, the same files as in hub.
 
 ## Status (2026-12-06)
 
-- 0.9.0 tagged: all four games translated and playable, 27 tests pass
-  (every level builds; scripted games from the opening questions; save
-  round trips; a wandering bot over all 75 Lost levels). Not yet played
-  through by a person: David plays, then 1.0.0.
-- Previews: `asciiverse/<id>.cast`, recorded from a level-2/3 save.
-- Next: David chooses the names, then the drafts go to hub; the Kroz
-  Trilogy (`source/KROZTRLI`) could follow as a later job.
-- Kept as in the games (David may want a say): the registration and
-  sign-off screens with 1990 prices, Apogee's old address and phone, and
-  the "may not be distributed by shareware libraries" notice.
+- 0.10.0: renamed to Gemwhip, the 1990 order and registration screens
+  cut, catalog entries in hub. All four games translated and playable;
+  tests: every level builds, scripted games from the opening questions,
+  save round trips, a wandering bot over all 75 Lost levels, the name
+  swaps and the cuts. Not yet played through by a person: David plays,
+  then 1.0.0.
+- Kept (in-game, not sales): The Lost Adventures' secret message contest
+  ("report it to Scott Miller for a certificate") in its help and when
+  the message is found; About the Author.
+- Next: the first trilogy (`source/KROZTRLI`) could follow as a later job.

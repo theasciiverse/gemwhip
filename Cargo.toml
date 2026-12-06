@@ -3,7 +3,7 @@ name = "gemwhip"
 version = "0.9.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Scott Miller's Kroz games (Apogee, 1987 to 1990) translated from their Turbo Pascal source to Rust, for the Asciiverse catalog"
+description = "Gemwhip: Scott Miller's arcade adventures for Apogee (1989 and 1990) translated from their Turbo Pascal source to Rust, for the Asciiverse catalog"
 license = "GPL-2.0-or-later"
 publish = false
 

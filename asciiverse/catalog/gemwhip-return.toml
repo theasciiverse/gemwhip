@@ -1,0 +1,52 @@
+schema_version = 1
+id = "gemwhip-return"
+kind = "game"
+title = "Return to Gemwhip"
+description = "A secret passage, a worn lantern, a whip: twenty chambers down to the Crown of Gemwhip, in the first of Scott Miller's Super Gemwhip Trilogy."
+year = 1989
+old = true
+# every source file: GPL version 2 or (at your option) any later version
+license = "GPL-2.0-or-later"
+repo = "theasciiverse/gemwhip"
+collection = "gemwhip"
+provenance = "Scott Miller wrote this game in 1989, the first of a second trilogy in his series for Apogee; Apogee released its Turbo Pascal source in 2009."
+changes = "PATCHES.md"
+topics = ["arcade", "adventure", "classic", "dos", "apogee", "shareware", "gamepad", "rust"]
+genre = "action"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# Scott Miller's Turbo Pascal, released by Apogee on 2009-03-20
+[upstream]
+name = "Scott Miller"
+url = "https://github.com/tangentforks/kroz"
+
+# the archive holds gemwhip-return; its levels are compiled in. Saves and high scores
+# go to $XDG_STATE_HOME/gemwhip-return (~/.local/state/gemwhip-return, %LOCALAPPDATA%\gemwhip-return)
+[exec]
+game = "gemwhip-return"
+args = []
+
+# the PC's 80x25 text screen, drawn whole in the middle of the terminal
+[min_terminal]
+cols = 80
+rows = 25
+
+# CGA colours (exact on truecolor terminals), PC speaker through ALSA and
+# gamepads through udev on Linux
+[requires]
+utf8 = true
+color = "basic"
+mouse = false
+gamepad = true
+system_deps = ["libasound2", "libudev1"]
+
+# 100x30 (asciiverse/record-preview.sh gemwhip-return): the title, then an early level restored from a save, with creatures closing in and the whip clearing them
+[media]
+cast = "asciiverse/gemwhip-return.cast"
+thumbnail_at = 30.0
+
+[release]
+source = "github"
