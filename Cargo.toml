@@ -1,6 +1,6 @@
 [package]
 name = "kroz-ports"
-version = "0.1.0"
+version = "0.9.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Scott Miller's Kroz games (Apogee, 1987 to 1990) translated from their Turbo Pascal source to Rust, for the Asciiverse catalog"
