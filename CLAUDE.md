@@ -59,7 +59,10 @@ change to the games' content is made.
   assets (4 games x 6 targets + SHA256SUMS).
 - Previews: `asciiverse/record-preview.sh <id>` (GEMWHIP_SAVE and
   GEMWHIP_WALK set the start and the moves; see the script).
-- Store pages: `asciiverse/catalog/`, the same files as in hub.
+- Store pages: `asciiverse/catalog/`, the same files as in hub. Previews
+  (2026-12-06) were recorded from a save: level 3 (Lost) or 2, gems 150,
+  whips 40, teleports 5, Novice, px 33 py 12, found 1..255 so no object
+  message stops the walk.
 
 ## Status (2026-12-06)
 
