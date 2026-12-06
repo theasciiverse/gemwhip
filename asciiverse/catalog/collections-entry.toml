@@ -1,0 +1,5 @@
+# for hub/catalog/collections.toml (working key and name)
+[kroz]
+name = "Kroz"
+url = "https://github.com/theasciiverse/kroz-ports"
+description = "Scott Miller's Kroz games for Apogee, 1987 to 1990, from the source Apogee released in 2009: The Lost Adventures, Return, Temple and The Final Crusade"
