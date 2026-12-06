@@ -260,6 +260,8 @@ pub struct Dos {
     pub out_of_keys: bool,
     /// Clock time of the last session-log snapshot.
     pub last_snapshot: u64,
+    /// Clock time the test script ran out.
+    script_end: u64,
 }
 
 impl Dos {
@@ -280,6 +282,7 @@ impl Dos {
             script: None,
             out_of_keys: false,
             last_snapshot: 0,
+            script_end: 0,
         }
     }
 
@@ -363,10 +366,25 @@ impl Dos {
 
     // ---- keyboard ---------------------------------------------------------
 
+    /// A test game that polls the keyboard stops two seconds of PC time
+    /// after its script runs out.
+    fn check_script_end(&mut self) {
+        if let Some(s) = &self.script {
+            if s.is_empty() && self.clock > self.script_end + 2_000_000 && self.sh.keys.lock().unwrap().is_empty() {
+                self.out_of_keys = true;
+                std::panic::panic_any(Halt);
+            }
+        }
+    }
+
     fn next_script_key(&mut self) -> Option<BiosKey> {
         let s = self.script.as_mut()?;
         if s.front().is_some_and(|k| k.at <= self.clock) {
-            s.pop_front().map(|k| k.key)
+            let k = s.pop_front();
+            if s.is_empty() {
+                self.script_end = self.clock;
+            }
+            k.map(|k| k.key)
         } else {
             None
         }
@@ -387,6 +405,7 @@ impl Dos {
     pub fn keypressed(&mut self) -> bool {
         self.spend(self.machine.key as u64);
         self.check_quit();
+        self.check_script_end();
         self.pending_scan.is_some() || self.buffer_has_key()
     }
 
