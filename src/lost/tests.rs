@@ -108,3 +108,62 @@ fn save_and_restore_round_trip() {
     assert_eq!(SaveStuff::parse(s.to_text().as_bytes()), Some(s));
     assert_eq!(SaveStuff::parse(b"rubbish"), None);
 }
+
+/// Keys a careless player might press, a few at a time.
+fn wander(g: &mut Lost) {
+    const KEYS: [BiosKey; 14] = [
+        dos::UP, dos::DOWN, dos::LEFT, dos::RIGHT, dos::HOME, dos::END, dos::PGUP, dos::PGDN,
+        BiosKey { ascii: b'w', scan: 0 }, BiosKey { ascii: b'w', scan: 0 }, BiosKey { ascii: b't', scan: 0 },
+        BiosKey { ascii: b' ', scan: 0 }, dos::RIGHT, dos::DOWN,
+    ];
+    // the bot's own generator, so the game's random numbers stay the game's
+    let seed = g.d.clock.wrapping_mul(6364136223846793005).wrapping_add(g.px as u64 * 31 + g.py as u64);
+    let ks: Vec<BiosKey> = (0..4).map(|i| KEYS[((seed >> (8 + i * 8)) % KEYS.len() as u64) as usize]).collect();
+    g.d.script_keys(&ks, 120_000);
+}
+
+/// Every level played for a while by a wandering bot: whatever happens
+/// (traps, lava, stairs, death), the translation never panics.
+#[test]
+fn every_level_survives_a_wandering_bot() {
+    for n in 1..=75 {
+        let mut g = Lost::new(Dos::headless(vec![]));
+        g.color = true;
+        g.difficulty = 8;
+        g.init_screen();
+        g.gems = 500;
+        g.whips = 50;
+        g.teleports = 10;
+        g.define_levels();
+        g.level = n;
+        g.next_level();
+        g.special_conditions();
+        g.border();
+        g.display_playfield();
+        g.keep_i_vars();
+        g.d.rand_seed = n as u32 * 7919;
+        g.bot = Some(wander);
+        let stop = 20_000_000;
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            while g.d.clock < stop {
+                g.player_move();
+                g.d.loop_turn();
+                if g.keypressed() {
+                    g.skip_time = 801;
+                } else {
+                    g.skip_time += 1;
+                }
+                if g.skip_time > 800 {
+                    g.tick();
+                }
+                if g.restart {
+                    break;
+                }
+            }
+        }));
+        if let Err(e) = r {
+            assert!(e.is::<Halt>(), "level {n} panicked");
+        }
+        eprintln!("level {n}: {} s, now level {}, score {}, out of keys {}", g.d.clock / 1_000_000, g.level, g.score, g.d.out_of_keys);
+    }
+}
