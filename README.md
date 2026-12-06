@@ -105,6 +105,11 @@ changes to the games themselves, one commit each:
   phone and the requests for cheques in them. The menus close up around
   the items that are left; story, instructions, help and About the
   Author stay.
+- **The secret-message contest is cut** (The Lost Adventures): the
+  help page's paragraph inviting the first 100 registered players to
+  report the message for a certificate, and the four lines about it
+  after the message is found. The message itself, carved in the old
+  tree, is still there to find.
 - **New ids and binaries** (`6215fc7`): `gemwhip-lost`,
   `gemwhip-return`, `gemwhip-temple` and `gemwhip-crusade`, with state
   folders of the same names and `GEMWHIP_STATE_DIR`.

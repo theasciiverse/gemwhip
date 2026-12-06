@@ -961,10 +961,6 @@ impl Lost {
         self.clear_keys();
         self.flash(4, 25, "You notice a secret message carved into the old tree...");
         self.flash(14, 25, "\"Goodness of Heart Overcomes Adversity.\"");
-        self.flash(7, 25, "Reveal that you found this message to Scott Miller...");
-        self.flash(1, 25, "And receive a \"MASTER GEMWHIP CERTIFICATE\" to hang on your wall!!");
-        self.flash(12, 25, "Only the first 100 players to report this...");
-        self.flash(9, 25, "Will be awarded the certificate.  Congratulations!");
     }
 
     pub(crate) fn shoot(&mut self, xway: i32, yway: i32, human: bool, right: bool) {
@@ -1530,12 +1526,6 @@ const INSTRUCTIONS2: &[&str] = &[
 ];
 
 const MISCELLANEOUS: &[&str] = &[
-    "  ■ Hidden in many locations throughout this game is a secret message that",
-    "    you might find.  If you are one of the first 100 players to find this",
-    "    message you can report it to Apogee Software (attention:  Scott Miller)",
-    "    for a \"Master Gemwhip Adventurer\" certificate.  Only registered players can",
-    "    qualify for this contest.  The message will be obvious if you find it!",
-    "",
     "  ■ You can now save three different levels during a single game.  When you",
     "    select the \"save\" command you will also be asked to enter a letter, either",
     "    A, B or C.  If you just hit the space bar then A is the default selection.",

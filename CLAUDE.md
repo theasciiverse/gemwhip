@@ -72,7 +72,6 @@ change to the games' content is made.
   save round trips, a wandering bot over all 75 Lost levels, the name
   swaps and the cuts. Not yet played through by a person: David plays,
   then 1.0.0.
-- Kept (in-game, not sales): The Lost Adventures' secret message contest
-  ("report it to Scott Miller for a certificate") in its help and when
-  the message is found; About the Author.
+- 0.10.1: The Lost Adventures' secret-message contest cut (David); the
+  message itself stays. About the Author stays.
 - Next: the first trilogy (`source/KROZTRLI`) could follow as a later job.

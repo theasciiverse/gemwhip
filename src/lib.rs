@@ -18,7 +18,8 @@ pub mod state;
 #[cfg(test)]
 mod tests {
     /// The 1990 order and registration screens are cut: no prices, no
-    /// mailing address or phone, no appeals for cheques in any game.
+    /// mailing address or phone, no appeals for cheques, and no contest
+    /// for reporting the secret message, in any game.
     #[test]
     fn no_order_screens() {
         let games = [
@@ -40,7 +41,7 @@ mod tests {
             include_str!("crusade/screens.rs"),
         ];
         for src in games {
-            for gone in ["Garland", "Mayflower", "240-0614", "$7.50", "make checks", "HOW TO REGISTER", "MAY NOT BE DISTRIBUTED", "TREK TRIVIA", "Call for availability"] {
+            for gone in ["Garland", "Mayflower", "240-0614", "$7.50", "make checks", "HOW TO REGISTER", "MAY NOT BE DISTRIBUTED", "TREK TRIVIA", "Call for availability", "CERTIFICATE", "certificate", "first 100 players", "this contest"] {
                 assert!(!src.contains(gone), "{gone:?} is still in a game");
             }
         }
