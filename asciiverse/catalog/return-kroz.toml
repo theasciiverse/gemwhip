@@ -44,7 +44,7 @@ mouse = false
 gamepad = true
 system_deps = ["libasound2", "libudev1"]
 
-# 100x30 (asciiverse/record-preview.sh return-kroz): the logo, then the first levels
+# 100x30 (asciiverse/record-preview.sh return-kroz, from a save): the logo, then an early level with creatures closing in and the whip clearing them
 [media]
 cast = "asciiverse/return-kroz.cast"
 thumbnail_at = 30.0

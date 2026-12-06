@@ -14,7 +14,7 @@ binary per game, for the Asciiverse catalog. Repo theasciiverse/kroz-ports
 | `lost-kroz` | The Lost Adventures of Kroz (1990, 75 levels) | `source/LOSTKROZ/MASTER` | `src/lost/` |
 | `return-kroz` | Return to Kroz (1989, 20 levels) | `source/SUPERKZ/RETURN` | `src/returnk/` |
 | `temple-kroz` | Temple of Kroz (1989, 20 levels) | `source/SUPERKZ/TEMPLE` | `src/temple/` |
-| `crusade-kroz` | The Final Crusade of Kroz (1990, 20 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
+| `crusade-kroz` | The Final Crusade of Kroz (1990, 25 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
 
 Why these folders: `UPSTREAM.md`. The Kroz Trilogy (Kingdom, Caverns,
 Dungeons) is in `source/KROZTRLI` too, not ported yet.

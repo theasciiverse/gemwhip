@@ -21,13 +21,13 @@ for line from Scott Miller's Turbo Pascal, so they play, look and sound as
 they did on a 1990 PC:
 
 - **The Lost Adventures of Kroz** (`lost-kroz`, 1990): seventy-five
-  chambers on the way to the Amulet of Yendor, the biggest Kroz of all
+  chambers down to the Sacred Tome of Kroz, the biggest Kroz of all
 - **Return to Kroz** (`return-kroz`, 1989): twenty chambers and the Crown
   of Kroz, the first of the Super Kroz Trilogy
 - **Temple of Kroz** (`temple-kroz`, 1989): twenty more, and the Holy Grail
   waiting beyond the lava
 - **The Final Crusade of Kroz** (`crusade-kroz`, 1990): one last descent,
-  for the Fountain of Youth
+  twenty-five chambers down to the Fountain of Youth
 
 ## Controls
 
@@ -35,7 +35,8 @@ they did on a 1990 PC:
   diagonally; or **U I O**, **J K**, **N M ,** as on the original's
   alternate pad
 - **W** whips, **T** teleports
-- **P** pauses, **S** saves (to slot A, B or C), **R** restores
+- **P** pauses, **S** saves, **R** restores (The Lost Adventures keeps
+  three saves, A, B and C)
 - **-** stops the messages about new objects, **+** brings them back
 - **Q** or **Esc** quits
 - A gamepad works too: the stick or d-pad moves (diagonals included), A

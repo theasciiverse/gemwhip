@@ -1,6 +1,6 @@
 **IN YOUR HEART YOU KNOW YOU MUST GO ON, ONE LAST TIME...**
 
-Battered and worn from your last adventures, you grab the whip and crawl through the secret passage once more. Secret writing says the most fantastic treasure of all waits beneath: the Fountain of Youth. Twenty chambers down, if the traps and creatures don't take their toll first.
+Battered and worn from your last adventures, you grab the whip and crawl through the secret passage once more. Secret writing says the most fantastic treasure of all waits beneath: the Fountain of Youth. Twenty-five chambers down, if the traps and creatures don't take their toll first.
 
 They will try. Red creatures take one gem, green ones two, blue ones three, and with your pouch empty they take your life. Some you will not even see: invisible creatures patrol whole areas. And the chambers have learned new tricks:
 

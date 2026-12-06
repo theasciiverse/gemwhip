@@ -28,7 +28,10 @@ tmux new-session -d -s $s -x 100 -y 30 \
 key() { tmux send-keys -t $s "$@"; }
 sleep 1.5; key c; sleep 0.6; key f; sleep 3
 # title, difficulty (novice), the screens before the game
-key Space; sleep 1.2; key n; sleep 1.5; key Space; sleep 1.5; key Space; sleep 1.5; key b; sleep 5; key Space; sleep 1
+key Space; sleep 1.2; key n; sleep 1.5; key Space; sleep 1.5; key Space; sleep 1.5
+# Return to Kroz has one more page before its menu
+[ "$id" = return-kroz ] && { key Space; sleep 1.5; }
+key b; sleep 5; key Space; sleep 1
 if [ -n "${KROZ_SAVE:-}" ]; then
   key r; sleep 0.5; key y; sleep 0.5; key a; sleep 4; key Space; sleep 0.5
 fi
