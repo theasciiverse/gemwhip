@@ -788,9 +788,6 @@ impl Crusade {
         self.d.writeln();
         self.d.writeln();
         self.col(11, 15);
-        self.writeln("   Coming by January 1, 1990:  THE LOST ADVENTURES OF KROZ");
-        self.writeln("                               75 all-new levels, $20 + $2");
-        self.d.writeln();
         self.write("   Thank you for exploring my games.   -- Scott Miller");
         self.clear_keys();
         self.d.window(1, 1, 80, 25);

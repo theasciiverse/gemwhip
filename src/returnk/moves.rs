@@ -576,32 +576,6 @@ impl Return {
         } else {
             self.level += 1;
         }
-        if self.level == 12 {
-            // remind player of registration fee
-            self.bak(1, 0);
-            self.d.window(2, 2, 65, 24);
-            self.d.clrscr();
-            self.cur(3);
-            self.col(14, 9);
-            self.gotoxy(26, 2);
-            self.write("RETURN TO KROZ");
-            self.col(11, 7);
-            self.gotoxy(1, 4);
-            for l in REMINDER {
-                self.writeln(l);
-            }
-            self.col(15, 15);
-            self.d.writeln();
-            self.write("  Please hit any key to continue your journey, Adventurer.");
-            loop {
-                self.random(32767);
-                if self.keypressed() {
-                    break;
-                }
-            }
-            self.d.window(1, 1, 80, 25);
-            self.cur(3);
-        }
         self.add_score(6);
         if !self.found(6) {
             self.add_found(6);
@@ -1495,23 +1469,3 @@ impl Return {
         }
     }
 }
-
-const REMINDER: &[&str] = &[
-    "  This is Volume I of a set of three games that explore the",
-    "  depths of Kroz, an underground kingdom so vast and perilous",
-    "  that no one but you dares venture in its chambers.",
-    "",
-    "  The other two games that continue this adventure are:",
-    "",
-    "          ■ Temple of Kroz",
-    "          ■ The Final Crusade of Kroz",
-    "",
-    "  Also available are three more Kroz games that took place",
-    "  in a time before Return to Kroz:",
-    "",
-    "          ■ Kingdom of Kroz  (a national contest winner)",
-    "          ■ Caverns of Kroz",
-    "          ■ Dungeons of Kroz",
-    "",
-    "  Registered players receive a hint sheet and \"Domain\" map.",
-];

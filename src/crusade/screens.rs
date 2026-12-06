@@ -417,8 +417,6 @@ impl Crusade {
         self.title_name();
         self.clear_keys();
 
-        self.shareware(true);
-
         // New menu screen starts here.
         let mut start_game = false;
         while !start_game {
@@ -434,26 +432,15 @@ impl Crusade {
             self.write("Copyright (c) 1990 Apogee Software Productions");
             self.gotoxy(6, 6);
             self.write("Version 1.0 -- Volume III of the Super Kroz Trilogy by Scott Miller");
-            self.gotoxy(4, 8);
-            self.col(2, 7);
-            self.writeln("THIS GAME MAY NOT BE DISTRIBUTED BY SHAREWARE OR PUBLIC DOMAIN LIBRARIES,");
-            self.gotoxy(6, 9);
-            self.write("NOR BULLETIN BOARD SYSTEMS.  ONLY ");
-            self.col(10, 15);
-            self.write("RETURN TO KROZ");
-            self.col(2, 7);
-            self.writeln(" MAY BE FREELY SHARED.");
-            self.gotoxy(1, 11);
+            self.gotoxy(1, 8);
             self.col(4, 7);
             for _ in 1..=80 {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (13, "B", "egin your descent into Kroz..."),
-                (15, "I", "nstructions"),
-                (17, "M", "arketing Kroz"),
-                (19, "S", "tory Behind Kroz"),
-                (21, "O", "riginal Kroz Trilogy"),
+                (14, "B", "egin your descent into Kroz..."),
+                (16, "I", "nstructions"),
+                (18, "S", "tory Behind Kroz"),
             ] {
                 self.col(14, 15);
                 self.gotoxy(28, y);
@@ -461,10 +448,10 @@ impl Crusade {
                 self.col(11, 7);
                 self.write(rest);
             }
-            self.gotoxy(27, 24);
+            self.gotoxy(29, 24);
             self.col(15, 0);
             self.bak(1, 7);
-            self.write("Your choice (B/I/M/S/O)? B");
+            self.write("Your choice (B/I/S)? B");
             let (x, y) = (self.d.wherex(), self.d.wherey());
             self.gotoxy(x - 1, y);
             self.cur(2);
@@ -489,9 +476,7 @@ impl Crusade {
                     }
                     self.flash(27, 25, "Press any key to continue.");
                 }
-                b'M' => self.page(10, 29, "THE MARKETING OF KROZ", "─────────────────────", MARKETING),
                 b'S' => self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY),
-                b'O' => self.page(15, 27, "THE ORIGINAL KROZ TRILOGY", "─────────────────────────", ORIGINAL),
                 _ => {
                     // 'B', and every other key by `goto DESCENT`
                     let mut x = 40;
@@ -1512,7 +1497,6 @@ const INSTRUCTIONS1: &[&str] = &[
     " the four normal cursor keys.",
     "   It's a good idea to save your game at every new level, therefore, if you die",
     " you can easily restore the game at that level and try again.",
-    "   Registered users will receive a \"Hidden Tricks and Hints\" sheet.",
 ];
 
 const INSTRUCTIONS2: &[&str] = &[
@@ -1537,28 +1521,6 @@ const INSTRUCTIONS2: &[&str] = &[
     " without these hidden maneuvers you can complete The Final Crusade of Kroz.",
 ];
 
-const MARKETING: &[&str] = &[
-    "   Crusade of Kroz is a user-supported game.  This means that the creator of",
-    " this program relies on the appreciation of honest players to pay the game's",
-    " minimal registration fee--$7.50.",
-    "   Payment of this fee entitles you to all the free help and hints you might",
-    " need to enjoy the game.  All letters from registered users are answered",
-    " within two days.  (Try to get this kind of support from commercial games!)",
-    "   Also, players can order the other Kroz sequels ONLY if this first",
-    " registration fee is paid.  ($7.50 each or $20 for all three games.)",
-    "   Everyone who orders (or registers) all three of the Super Kroz Trilogy also",
-    " get a \"Hints, Tricks and Scoring Secrets\" guide, and \"The Domain of Kroz\" map.",
-    "   A single Kroz game takes nearly six months to create, or, over 200 hours!",
-    " I can't afford to devote this much time without receiving something in return.",
-    " That is why I ask for this small fee, which is only necessary if you enjoy",
-    " this game.  In other words, try before you buy.",
-    "   Even if you buy this game from a public domain or shareware library, I don't",
-    " receive any of that money.  You're simply paying for \"storage, distribution,",
-    " disk, and handling\".",
-    "",
-    "   -- Scott Miller, President, Apogee Software Productions",
-];
-
 const STORY: &[&str] = &[
     "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
     " and Kingdom of Kroz) was developed after I spent many hours playing another",
@@ -1581,24 +1543,3 @@ const STORY: &[&str] = &[
     " games, and donated many valuable ideas. (Blame him for the game's difficulty!)",
 ];
 
-const ORIGINAL: &[&str] = &[
-    "   The Lost Adventures of Kroz is the latest addition to the Kroz family of",
-    " games that will be ready by January 1, 1990.  It features 75 unique levels",
-    " with features never seen in a Kroz game before.  The $22 price includes P&H.",
-    "   The original three Kroz games were such a tremendous success, which is why",
-    " I created this second \"Super Kroz\" trilogy.  The first three original Kroz",
-    " games are:   * Kingdom of Kroz  * Caverns of Kroz  * Dungeons of Kroz.",
-    " All three are still available and are constantly being updated and improved.",
-    "   The original Kroz Trilogy games can be purchased for $7.50 each, or all 3",
-    " for $15 (these prices include postage, disks, and handling).",
-    "   Only Kingdom of Kroz can be placed in a shareware library for distribution,",
-    " and the other two can only be ordered from Apogee Software Productions.",
-    "   To purchase these games please make checks payable to Apogee Software, and",
-    " mail to:  4206 Mayflower ∙ Garland, TX 75043.  Call 214/240-0614 for info.",
-    " This address will always be valid, but you can call to verify if you need to.",
-    "   These Kroz games feature a total of 95 new, unique levels.  Kingdom of Kroz",
-    " took the title of \"Best Game\" in a 1988 national programming competition.",
-    "   All Kroz games work on all monitors, either graphics or monochrome systems.",
-    " Plus, they only rely on keyboard control, and have slow-down routines that",
-    " permit them to function correctly on any speed IBM PC compatible computer.",
-];

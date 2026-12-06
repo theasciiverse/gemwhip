@@ -1,5 +1,5 @@
 //! TEMPLE.LEV, unit Temple: the shared procedures (keys, cursor, sounds,
-//! colours, the border colour, sign-off and order screens, gem colours,
+//! colours, the border colour, the sign-off screen, gem colours,
 //! Define_Levels and Convert_Format).
 
 use super::*;
@@ -114,7 +114,6 @@ impl Temple {
     }
 
     pub(crate) fn sign_off(&mut self) -> ! {
-        self.shareware(false);
         self.clear_keys();
         self.col(7, 7);
         self.bor(0);
@@ -124,113 +123,10 @@ impl Temple {
         self.write("TEMPLE OF KROZ");
         self.gotoxy(26, 2);
         self.writeln("An Apogee Software Production");
-        self.d.writeln();
-        self.writeln("Other new games available from Scott Miller:");
-        self.d.writeln();
-        self.writeln("* SUPERNOVA - An epic adventure, with 16 colors, graphics and sound effects.");
-        self.writeln("     Understands full-sentence input.  Game takes up an entire disk!  ($10)");
-        self.d.writeln();
-        self.writeln("* BEYOND THE TITANIC - A fantastic adventure of exploration and survival.");
-        self.writeln("     What really happened?  Sound effects and 16 color screens.  ($8)");
-        self.d.writeln();
-        self.writeln("* TREK TRIVIA - VOLUMES 1 through 10 -  Each volume has 100 Star Trek trivia");
-        self.writeln("     questions, and is played like a game.  16-colors and sound effects, too.");
-        self.writeln("     $4 per volume (plus $2 per order for postage and disks), order all 10");
-        self.writeln("     volumes and pay only $30, a $12 savings!");
-        self.d.writeln();
-        self.writeln("* Five more Kroz games!  KINGDOM OF KROZ, CAVERNS OF KROZ, DUNGEONS OF KROZ,");
-        self.writeln("     RETURN TO KROZ and THE LAST CRUSADE OF KROZ.  Each $7.50, or order all");
-        self.writeln("     six for $35!  This is the most popular game series in shareware.");
-        self.d.writeln();
-        self.writeln("* ADVENTURE FUN-PAK and PUZZLE FUN-PAK - Each contain four unique graphics-");
-        self.writeln("     based games not available anywhere else.  ($10 each)");
         self.cur(1);
         self.clear_keys();
         log::info!("signed off");
         std::panic::panic_any(Halt);
-    }
-
-    pub(crate) fn shareware(&mut self, wait: bool) {
-        self.bak(1, 0);
-        self.bor(1);
-        self.d.clrscr();
-        self.cur(3);
-        self.col(15, 15);
-        self.gotoxy(24, 1);
-        self.writeln("TEMPLE OF KROZ ─ HOW TO REGISTER");
-        self.gotoxy(1, 2);
-        for _ in 1..=80 {
-            self.write("─");
-        }
-        self.gotoxy(1, 3);
-        self.col(7, 7);
-        self.writeln("  This is Volume II of the Super Kroz Trilogy.  Temple of Kroz is a shareware");
-        self.writeln("game, which means it is user supported.  If you enjoy this game you are asked");
-        self.writeln("by the author to please send an appreciation check of $7.50 to Apogee Software.");
-        self.writeln("This minimal amount will help compensate the many months of work that went into");
-        self.writeln("the creation of this game.");
-        self.writeln("  Also, this registration fee will allow you to order the two shareware");
-        self.write("sequels:  ");
-        self.col(15, 9);
-        self.write("Return to Kroz");
-        self.col(7, 7);
-        self.write(" (Volume I) and ");
-        self.col(15, 9);
-        self.write("The Last Crusade of Kroz");
-        self.col(7, 7);
-        self.writeln(" (Volume III).");
-        self.writeln("Each sequel can be ordered for $7.50 each, or all three for $20.  Registered");
-        self.writeln("players will also get a secret code that makes this game easier to complete,");
-        self.writeln("plus a \"Hints, Tricks and Scoring Secrets\" guide and \"The Domain of Kroz\" map.");
-        self.writeln("  The three original Kroz games are also available and have been updated with");
-        self.write("improved features.  All three of the original Kroz games (");
-        self.col(15, 9);
-        self.write("Kingdom of Kroz");
-        self.col(7, 7);
-        self.writeln(",");
-        self.col(15, 9);
-        self.write("Caverns of Kroz");
-        self.col(7, 7);
-        self.write(", ");
-        self.col(15, 9);
-        self.write("Dungeons of Kroz");
-        self.col(7, 7);
-        self.writeln(") are $7.50 each or $15 for all three. Kingdom");
-        self.writeln("of Kroz recently won \"Best Game\" in a national contest.  These first three");
-        self.writeln("Kroz games feature 95 new levels to explore.");
-        self.d.writeln();
-        self.write("Please make checks payable to:");
-        self.col(14, 7);
-        self.writeln("   Apogee Software    (phone: 214/240-0614)");
-        self.gotoxy(31, 20);
-        self.writeln("   4206 Mayflower");
-        self.gotoxy(31, 21);
-        self.writeln("   Garland, TX 75043");
-        self.d.writeln();
-        self.col(7, 7);
-        self.writeln("Thank you and enjoy the game.  -- Scott Miller (author)");
-        if wait {
-            self.delay(0);
-        }
-        let r = self.random(6);
-        self.bak(r + 1, 7);
-        self.gotoxy(1, 25);
-        self.d.insline();
-        self.gotoxy(27, 25);
-        self.col(16, 16);
-        self.write("Press any key to continue.");
-        self.clear_keys();
-        loop {
-            self.random(32767);
-            if self.keypressed() {
-                break;
-            }
-        }
-        self.clear_keys();
-        self.bak(0, 0);
-        self.bor(4);
-        self.d.clrscr();
-        self.cur(3);
     }
 
     pub(crate) fn new_gem_color(&mut self) {

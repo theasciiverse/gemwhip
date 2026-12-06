@@ -1228,8 +1228,6 @@ impl Lost {
         }
         self.clear_keys();
 
-        self.shareware(true);
-
         // New menu screen starts here.
         let mut start_game = false;
         while !start_game {
@@ -1245,27 +1243,16 @@ impl Lost {
             self.write("Copyright (c) 1990 Apogee Software Productions");
             self.gotoxy(25, 6);
             self.write("Version 1.0 -- by Scott Miller");
-            self.gotoxy(4, 8);
-            self.col(2, 7);
-            self.writeln("THIS GAME MAY NOT BE DISTRIBUTED BY SHAREWARE OR PUBLIC DOMAIN LIBRARIES,");
-            self.gotoxy(6, 9);
-            self.write("NOR BULLETIN BOARD SYSTEMS.  ONLY ");
-            self.col(10, 15);
-            self.write("RETURN TO KROZ");
-            self.col(2, 7);
-            self.writeln(" MAY BE FREELY SHARED.");
-            self.gotoxy(1, 10);
+            self.gotoxy(1, 8);
             self.col(4, 7);
             for _ in 1..=80 {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (12, "B", "egin your descent into Kroz..."),
-                (14, "I", "nstructions"),
-                (16, "M", "arketing Kroz"),
-                (18, "S", "tory Behind Kroz"),
-                (20, "O", "riginal Kroz Games"),
-                (22, "A", "bout the Author"),
+                (13, "B", "egin your descent into Kroz..."),
+                (15, "I", "nstructions"),
+                (17, "S", "tory Behind Kroz"),
+                (19, "A", "bout the Author"),
             ] {
                 self.col(14, 15);
                 self.gotoxy(28, y);
@@ -1273,10 +1260,10 @@ impl Lost {
                 self.col(11, 7);
                 self.write(rest);
             }
-            self.gotoxy(26, 24);
+            self.gotoxy(28, 24);
             self.col(15, 0);
             self.bak(1, 7);
-            self.write("Your choice (B/I/M/S/O/A)? B");
+            self.write("Your choice (B/I/S/A)? B");
             let (x, y) = (self.d.wherex(), self.d.wherey());
             self.gotoxy(x - 1, y);
             self.cur(2);
@@ -1287,24 +1274,10 @@ impl Lost {
             self.cur(3);
             match self.ch.to_ascii_uppercase() {
                 b'I' => self.instructions(),
-                b'M' => self.page(
-                    10,
-                    29,
-                    "THE MARKETING OF KROZ",
-                    "─────────────────────",
-                    MARKETING,
-                ),
                 b'S' => {
                     self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY1);
                     self.page_again(29, "THE STORY BEHIND KROZ", "─────────────────────", STORY2);
                 }
-                b'O' => self.page(
-                    15,
-                    28,
-                    "THE ORIGINAL KROZ GAMES",
-                    "───────────────────────",
-                    ORIGINAL,
-                ),
                 b'A' => self.page_no_gap(6, 32, "ABOUT THE AUTHOR", "────────────────", AUTHOR),
                 _ => {
                     // 'B', and anything else: DESCENT
@@ -1530,7 +1503,6 @@ const INSTRUCTIONS1: &[&str] = &[
     " the four normal cursor keys.",
     "   It's a good idea to save your game at every new level, therefore, if you die",
     " you can easily restore the game at that level and try again.",
-    "   Registered users will receive a \"Hidden Tricks and Hints\" sheet.",
 ];
 
 const INSTRUCTIONS2: &[&str] = &[
@@ -1576,28 +1548,6 @@ const MISCELLANEOUS: &[&str] = &[
     "    messages by pressing the minus (-) key.  The plus key (+) resets messages.",
 ];
 
-const MARKETING: &[&str] = &[
-    "   Lost Adventures is a user-supported game.  This means that the creator of",
-    " this program relies on the appreciation of honest players to pay the game's",
-    " registration fee--$20.",
-    "   Payment of this fee entitles you to all the free help and hints you might",
-    " need to enjoy the game.  All letters from registered users are answered",
-    " within two days.  (Try to get this kind of support from commercial games!)",
-    "   Also, players can order the other Kroz sequels ONLY if this registration",
-    " fee is paid.  ($7.50 each or $35 for all six other Kroz games.)",
-    "   Everyone who orders (or registers) any of the other six Kroz games will also",
-    " get a \"Hints, Tricks and Scoring Secrets\" guide, and \"The Domain of Kroz\" map.",
-    "   A single Kroz game takes several months to create, up to 200 hours per game!",
-    " I can't afford to devote this much time without receiving something in return.",
-    " That is why I ask for this small fee, which is only necessary if you enjoy",
-    " this game.  In other words, try before you buy.",
-    "   Even if you buy this game from a public domain or shareware library, I don't",
-    " receive any of that money.  You're simply paying for \"storage, distribution,",
-    " disk, and handling.\"",
-    "   Note:  The current Apogee Software address will ALWAYS BE VALID.  Foreign",
-    " orders are always welcome, please send U.S. funds/money orders only.",
-];
-
 const STORY1: &[&str] = &[
     "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
     " and Kingdom of Kroz) was developed after I spent many hours playing another",
@@ -1640,27 +1590,6 @@ const STORY2: &[&str] = &[
     " I guess as long as the letters keep coming, I'll continue to make Kroz games.",
     " After all, Kroz is like my second home now, one that I like to visit often...",
     "                                                        -- Scott Miller",
-];
-
-const ORIGINAL: &[&str] = &[
-    "   The Lost Adventures of Kroz is the latest addition to the Kroz family of",
-    " games.  Before this game there are six more Kroz volumes, separated into two",
-    " triligies:  The Kroz Trilogy and The Super Kroz Trilogy.",
-    "   The original Kroz Trilogy was such a surprising success that I decided to",
-    " created a second \"Super Kroz\" trilogy.  The first three original Kroz",
-    " games are:   ■ Kingdom of Kroz  ■ Caverns of Kroz  ■ Dungeons of Kroz.",
-    " All three are still available and are constantly being updated and improved.",
-    "   The original Kroz Trilogy games can be purchased for $7.50 each, or all 3",
-    " for $20 (these prices include postage, disks, and handling).",
-    "   Only Kingdom of Kroz can be placed in a shareware library for distribution,",
-    " and the other two can only be ordered from Apogee Software Productions.",
-    "   The Super Kroz Trilogy volumes are revamped and greatly improved.  They are",
-    " ■ Return to Kroz  ■ Temple of Kroz  ■ The Final Crusade of Kroz.  The last",
-    " three volumes were supposed to be the end of Kroz, but the mail kept coming",
-    " and again I was impelled to create another Kroz adventure.",
-    "   All Kroz games work on all monitors, either graphics or monochrome systems.",
-    " Plus, they only rely on keyboard control, and have slow-down routines that",
-    " permit them to function correctly on any speed IBM PC compatible computer.",
 ];
 
 const AUTHOR: &[&str] = &[

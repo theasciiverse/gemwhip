@@ -1,5 +1,5 @@
 //! LOST1.LEV: the shared procedures (sounds, the border, the side panel,
-//! sign-off and order screens, high scores, death, Convert_Format, Go and
+//! sign-off screen, high scores, death, Convert_Format, Go and
 //! the end of the game).
 
 use super::*;
@@ -188,7 +188,6 @@ impl Lost {
     }
 
     pub(crate) fn sign_off(&mut self) -> ! {
-        self.shareware(false);
         self.clear_keys();
         self.col(7, 7);
         self.bor(0);
@@ -198,99 +197,10 @@ impl Lost {
         self.write("THE LOST ADVENTURES OF KROZ");
         self.gotoxy(26, 3);
         self.writeln("An Apogee Software Production");
-        self.d.writeln();
-        self.writeln("Other new games available from Scott Miller:");
-        self.d.writeln();
-        self.col(15, 15);
-        self.writeln("■ Six more Kroz games!  KINGDOM OF KROZ, CAVERNS OF KROZ, DUNGEONS OF KROZ,");
-        self.writeln("     RETURN TO KROZ, TEMPLE OF KROZ and THE FINAL CRUSADE OF KROZ.");
-        self.writeln("     Each volume is just $7.50, or order all six for $35! (155 new levels!)");
-        self.d.writeln();
-        self.col(7, 7);
-        self.writeln("■ SUPERNOVA - Explore a galaxy and save a planet from an exploding star!");
-        self.writeln("     An epic adventure rated by Shareware Magazine as one of the best games");
-        self.writeln("     ever!  Highly advanced game has graphics, sound effects galore, clue");
-        self.writeln("     command, and dozens of unique features. ($10)");
-        self.d.writeln();
-        self.writeln("■ BEYOND THE TITANIC - A fantastic adventure of exploration and survival.");
-        self.writeln("     What really happened?  Sound effects and 16 color screens.  ($8)");
-        self.d.writeln();
-        self.writeln("■ WORD WHIZ - New game that challenges your knowledge of the English");
-        self.writeln("     language.  Fun to play, yet very education, too.  ($5)");
-        self.d.writeln();
-        self.writeln("■ Call for availability:  THE UNDERGROUND EMPIRE OF KROZ");
         self.cur(2);
         self.clear_keys();
         log::info!("signed off");
         std::panic::panic_any(Halt);
-    }
-
-    pub(crate) fn shareware(&mut self, wait: bool) {
-        self.bak(1, 0);
-        self.bor(1);
-        self.d.clrscr();
-        self.cur(3);
-        self.col(15, 15);
-        self.gotoxy(18, 1);
-        self.writeln("THE LOST ADVENTURES OF KROZ ─ HOW TO REGISTER");
-        self.gotoxy(1, 2);
-        for _ in 1..=80 {
-            self.write("─");
-        }
-        self.gotoxy(1, 3);
-        self.col(7, 7);
-        self.writeln("  This is not a shareware game, but it is user-supported.  If you enjoy this");
-        self.writeln("game you are asked by the author to please send a registration check in the");
-        self.writeln("amount of $20 to Apogee Software.");
-        self.writeln("  This registration fee will qualify you to order any of the other Kroz");
-        self.writeln("volumes available:");
-        self.d.writeln();
-        self.col(15, 7);
-        self.writeln("  ■ Caverns of Kroz  - the first discovery of Kroz");
-        self.writeln("  ■ Dungeons of Kroz - the dark side of Kroz, fast-paced action");
-        self.writeln("  ■ Kingdom of Kroz  - the national contest winner (\"Best Game\" in 1988)");
-        self.writeln("  ■ Return to Kroz   - the discovery of entirely new underground chambers");
-        self.writeln("  ■ Temple of Kroz   - the bizarre side of Kroz, nothing is what it seems");
-        self.writeln("  ■ The Final Crusade of Kroz - the surprising finish?");
-        self.d.writeln();
-        self.col(7, 7);
-        self.writeln("Each game is priced $7.50 each, any three for $20, or all six for only $35.");
-        self.writeln("You'll also get a secret code that makes this game easier to complete,");
-        self.writeln("plus a \"Hints, Tricks and Scoring Secrets\" guide and \"The Domain of Kroz\" map.");
-        self.d.writeln();
-        self.col(7, 7);
-        self.write("Please make checks payable to:");
-        self.col(14, 7);
-        self.writeln("   Apogee Software    (phone: 214/240-0614)");
-        self.gotoxy(31, 21);
-        self.writeln("   4206 Mayflower");
-        self.gotoxy(31, 22);
-        self.writeln("   Garland, TX 75043");
-        self.d.writeln();
-        self.col(7, 7);
-        self.write("Thank you and enjoy the game.  -- Scott Miller");
-        if wait {
-            self.delay(0);
-        }
-        let r = self.random(6);
-        self.bak(r + 1, 7);
-        self.gotoxy(1, 25);
-        self.d.insline();
-        self.gotoxy(27, 25);
-        self.col(16, 16);
-        self.write("Press any key to continue.");
-        self.clear_keys();
-        loop {
-            self.random(32767);
-            if self.keypressed() {
-                break;
-            }
-        }
-        self.clear_keys();
-        self.bak(0, 0);
-        self.bor(4);
-        self.d.clrscr();
-        self.cur(3);
     }
 
     pub(crate) fn new_gem_color(&mut self) {
@@ -1027,8 +937,6 @@ impl Lost {
         self.d.writeln();
         self.col(14, 15);
         self.writeln("                  THE UNDERGROUND EMPIRE OF KROZ");
-        self.col(15, 7);
-        self.write("               (Coming in 1991 -- call for details)");
         self.clear_keys();
         self.d.window(1, 1, 80, 25);
         self.bak(0, 0);

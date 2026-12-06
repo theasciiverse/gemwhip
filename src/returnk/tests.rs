@@ -93,9 +93,8 @@ fn plays_from_the_start() {
         &[BiosKey::ch(b'c'), BiosKey::ch(b'f'), BiosKey::ch(b'n'), BiosKey::ch(b' ')],
         2_000_000,
     );
-    // the registration screen (3.3 seconds before it takes a key), the
-    // menu's B, and "Press any key to begin this level."
-    script.extend(keys(&mut at, &[BiosKey::ch(b' '), BiosKey::ch(b'b')], 6_000_000));
+    // the menu's B, and "Press any key to begin this level."
+    script.extend(keys(&mut at, &[BiosKey::ch(b'b')], 3_000_000));
     script.extend(keys(&mut at, &[BiosKey::ch(b' ')], 8_000_000));
     let walk = [dos::RIGHT, dos::RIGHT, dos::DOWN, dos::LEFT, BiosKey::ch(b'w'), dos::UP, dos::RIGHT, dos::PGDN];
     for _ in 0..30 {

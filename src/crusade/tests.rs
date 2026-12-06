@@ -69,10 +69,10 @@ fn keys(at: &mut u64, ks: &[BiosKey], gap: u64) -> Vec<Scripted> {
 #[test]
 fn plays_from_the_start() {
     let mut at = 0;
-    // colour, fast PC, novice, past the title, past the registration page
+    // colour, fast PC, novice, past the title
     let mut script = keys(
         &mut at,
-        &[BiosKey::ch(b'c'), BiosKey::ch(b'f'), BiosKey::ch(b'n'), BiosKey::ch(b' '), BiosKey::ch(b' ')],
+        &[BiosKey::ch(b'c'), BiosKey::ch(b'f'), BiosKey::ch(b'n'), BiosKey::ch(b' ')],
         2_000_000,
     );
     // the menu: Begin, then the level's "Press any key"
