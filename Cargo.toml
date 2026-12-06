@@ -1,5 +1,5 @@
 [package]
-name = "kroz-ports"
+name = "gemwhip"
 version = "0.9.0"
 edition = "2024"
 rust-version = "1.88"
@@ -8,24 +8,24 @@ license = "GPL-2.0-or-later"
 publish = false
 
 [lib]
-name = "kroz"
+name = "gemwhip"
 path = "src/lib.rs"
 
 [[bin]]
-name = "lost-kroz"
-path = "src/bin/lost-kroz.rs"
+name = "gemwhip-lost"
+path = "src/bin/gemwhip-lost.rs"
 
 [[bin]]
-name = "return-kroz"
-path = "src/bin/return-kroz.rs"
+name = "gemwhip-return"
+path = "src/bin/gemwhip-return.rs"
 
 [[bin]]
-name = "temple-kroz"
-path = "src/bin/temple-kroz.rs"
+name = "gemwhip-temple"
+path = "src/bin/gemwhip-temple.rs"
 
 [[bin]]
-name = "crusade-kroz"
-path = "src/bin/crusade-kroz.rs"
+name = "gemwhip-crusade"
+path = "src/bin/gemwhip-crusade.rs"
 
 [dependencies]
 ratatui = "0.30"

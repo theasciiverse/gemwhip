@@ -18,7 +18,7 @@ use crate::dos::{Dos, Halt};
 use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
-pub const ID: &str = "temple-kroz";
+pub const ID: &str = "gemwhip-temple";
 pub const TITLE: &str = "Temple of Kroz";
 
 const TEMPLE_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/TEMPLE/TEMPLE.LEV");

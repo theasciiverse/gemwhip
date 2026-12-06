@@ -618,6 +618,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "gemwhip"
+version = "0.9.0"
+dependencies = [
+ "env_logger",
+ "gilrs",
+ "log",
+ "ratatui",
+ "rodio",
+]
+
+[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -886,17 +897,6 @@ dependencies = [
  "hashbrown",
  "portable-atomic",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "kroz-ports"
-version = "0.9.0"
-dependencies = [
- "env_logger",
- "gilrs",
- "log",
- "ratatui",
- "rodio",
 ]
 
 [[package]]

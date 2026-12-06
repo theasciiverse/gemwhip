@@ -1,6 +1,6 @@
 //! Where a game keeps its saves and high scores: `$XDG_STATE_HOME/<id>`
 //! (`~/.local/state/<id>` when it is unset), `~/Library/Application
-//! Support/<id>` on macOS, `%LOCALAPPDATA%\<id>` on Windows. `KROZ_STATE_DIR`
+//! Support/<id>` on macOS, `%LOCALAPPDATA%\<id>` on Windows. `GEMWHIP_STATE_DIR`
 //! overrides it. Tests never get one: their files live in memory.
 
 use std::path::PathBuf;
@@ -10,7 +10,7 @@ pub fn dir(id: &str) -> Option<PathBuf> {
         return None;
     }
     let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
-    if let Some(d) = env("KROZ_STATE_DIR") {
+    if let Some(d) = env("GEMWHIP_STATE_DIR") {
         return Some(d);
     }
     let base = if cfg!(windows) {
@@ -29,6 +29,6 @@ pub fn dir(id: &str) -> Option<PathBuf> {
 mod tests {
     #[test]
     fn no_state_dir_in_tests() {
-        assert!(super::dir("lost-kroz").is_none());
+        assert!(super::dir("gemwhip-lost").is_none());
     }
 }

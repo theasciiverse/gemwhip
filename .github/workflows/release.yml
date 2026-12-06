@@ -1,4 +1,4 @@
-# Builds the Kroz ports for the Asciiverse catalog: one archive per game
+# Builds the Gemwhip games for the Asciiverse catalog: one archive per game
 # and target, named <id>-<target>.tar.gz (Linux, macOS) or .zip
 # (Windows), plus one SHA256SUMS, attached to a GitHub release
 # (hub/catalog/SCHEMA.md, release.source = "github"; the games form a
@@ -22,7 +22,7 @@ on:
         required: true
 
 env:
-  GAMES: lost-kroz return-kroz temple-kroz crusade-kroz
+  GAMES: gemwhip-lost gemwhip-return gemwhip-temple gemwhip-crusade
   TAG: ${{ inputs.tag || github.ref_name }}
   RUST: "1.93.1"
 
@@ -119,6 +119,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Kroz ports $TAG" \
-                 --notes "The Kroz ports $TAG for the Asciiverse catalog, one archive per game. The README lists the controls."
+            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Gemwhip $TAG" \
+                 --notes "Gemwhip $TAG for the Asciiverse catalog, one archive per game. The README lists the controls."
           gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber

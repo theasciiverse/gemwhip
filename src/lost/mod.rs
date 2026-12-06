@@ -16,7 +16,7 @@ use crate::dos::{Dos, Halt};
 use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
-pub const ID: &str = "lost-kroz";
+pub const ID: &str = "gemwhip-lost";
 pub const TITLE: &str = "The Lost Adventures of Kroz";
 
 const LOST1_LEV: &[u8] = include_bytes!("../../source/LOSTKROZ/MASTER/LOST1.LEV");
