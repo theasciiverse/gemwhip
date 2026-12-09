@@ -37,7 +37,7 @@ they did on a 1990 PC:
 - **W** whips, **T** teleports
 - **P** pauses, **S** saves, **R** restores (The Lost Adventures keeps
   three saves, A, B and C)
-- **-** stops the messages about new objects, **+** brings them back
+- **-** stops the messages about new objects, **+** brings them back (The Lost Adventures only)
 - **Q** or **Esc** quits
 - A gamepad works too: the stick or d-pad moves (diagonals included), A
   whips, B teleports, Start pauses, Back quits
