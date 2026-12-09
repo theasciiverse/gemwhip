@@ -1,8 +1,5 @@
 # Upstream
 
-The games were first released by Apogee as Kroz; here the series is
-called Gemwhip (README, "Changes from the 1990 originals").
-
 Apogee Software's Kroz source code release of 2009-03-20, the first commit
 of this repository (tag `source-2009-03-20`), in `source/` unchanged. A
 copy is kept at https://github.com/tangentforks/kroz.

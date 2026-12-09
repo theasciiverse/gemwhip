@@ -1,34 +1,33 @@
-# gemwhip
+# kroz
 
-Scott Miller's games for Apogee (1987 to 1990, first released as Kroz,
-Apogee's registered trademark; here the series is Gemwhip, David
-2026-12-06) translated line for line from their Turbo Pascal source
+Scott Miller's Kroz games for Apogee (1987 to 1990) translated line for line from their Turbo Pascal source
 (Apogee's GPL release of 2009-03-20, in `source/`, first commit, tag
 `source-2009-03-20`) to Rust + Ratatui, one binary per game, for the
-Asciiverse catalog. Repo theasciiverse/gemwhip (renamed from kroz-ports
-2026-12-06; private until David runs go-public). Job 13 of 2026-11-16,
+Asciiverse catalog. Repo theasciiverse/kroz (was kroz-ports, then gemwhip
+from 2026-12-06 to 2026-12-09). Job 13 of 2026-11-16,
 done on rover 2026-12-06 (`~/code/ASSIGNMENTS-2026-12-06-backlog.md`).
 
 ## Games
 
 | id | Game | Source folder | Module |
 |---|---|---|---|
-| `gemwhip-lost` | Gemwhip: The Lost Adventures (1990, 75 levels) | `source/LOSTKROZ/MASTER` | `src/lost/` |
-| `gemwhip-return` | Return to Gemwhip (1989, 20 levels) | `source/SUPERKZ/RETURN` | `src/returnk/` |
-| `gemwhip-temple` | Temple of Gemwhip (1989, 20 levels) | `source/SUPERKZ/TEMPLE` | `src/temple/` |
-| `gemwhip-crusade` | Gemwhip: The Final Crusade (1990, 25 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
+| `lost-kroz` | The Lost Adventures of Kroz (1990, 75 levels) | `source/LOSTKROZ/MASTER` | `src/lost/` |
+| `return-kroz` | Return to Kroz (1989, 20 levels) | `source/SUPERKZ/RETURN` | `src/returnk/` |
+| `temple-kroz` | Temple of Kroz (1989, 20 levels) | `source/SUPERKZ/TEMPLE` | `src/temple/` |
+| `crusade-kroz` | The Final Crusade of Kroz (1989, 25 levels) | `source/SUPERKZ/FINAL` | `src/crusade/` |
 
-Collection `gemwhip` in hub. Why these folders: `UPSTREAM.md`. The first
+Collection `kroz` in hub. Why these folders: `UPSTREAM.md`. The first
 trilogy (Kingdom, Caverns, Dungeons) is in `source/KROZTRLI` too, not
 ported yet.
 
 ## Names
 
-The old name never shows in play, on the store pages or in the README
-(the precedent of hub's aftershock and freedoom pages). In the games the
-swap is in our Rust strings; the floor plans that spell it are swapped
-as the level files load (`src/names.rs`), `source/` stays untouched. The
-bonus letters are G E M S. The README's "Changes from the 1990
+Kroz, everywhere (David, 2026-12-09). From 2026-12-06 the series was
+renamed Gemwhip on the belief that "Kroz" is Apogee's registered
+trademark, which Apogee's 2009 readme claims; TMview (which carries the
+USPTO's records) shows no KROZ mark for Apogee, 3D Realms or any game,
+live or dead, so the rename was reverted (the three code commits, then
+docs, ids, repo and hub by hand). The README's "Changes from the 1990
 originals" lists each kind of change with its commit; add to it when a
 change to the games' content is made.
 
@@ -43,7 +42,7 @@ change to the games' content is made.
   `Define_Levels` straight from the `.LEV` sources (include_bytes!).
 - `src/front.rs`: terminal, centred 80x25, CGA colours, border, keys to
   BIOS keys, gamepad; `src/audio.rs`: square wave speaker (rodio).
-- `src/state.rs`: `$XDG_STATE_HOME/<id>` (`GEMWHIP_STATE_DIR` overrides);
+- `src/state.rs`: `$XDG_STATE_HOME/<id>` (`KROZ_STATE_DIR` overrides);
   `None` under cfg(test).
 - Each game module keeps the Pascal's names and order.
 
@@ -57,12 +56,14 @@ change to the games' content is made.
 - Release: `.github/workflows/release.yml`, tags `vX.Y.Z` matching
   Cargo.toml, Rust pinned to 1.93.1, macos-15 and macos-15-intel; 25
   assets (4 games x 6 targets + SHA256SUMS).
-- Previews: `asciiverse/record-preview.sh <id>` (GEMWHIP_SAVE and
-  GEMWHIP_WALK set the start and the moves; see the script).
+- Previews: `asciiverse/record-preview.sh <id>` (KROZ_SAVE and
+  KROZ_WALK set the start and the moves; see the script).
 - Store pages: `asciiverse/catalog/`, the same files as in hub. Previews
   (2026-12-06) were recorded from a save: level 3 (Lost) or 2, gems 150,
-  whips 40, teleports 5, Novice, px 33 py 12, found 1..255 so no object
-  message stops the walk.
+  whips 40, teleports 5, Novice (difficulty=8), score 1200, px 33 py 12,
+  found 1..255 so no object message stops the walk; the save is the
+  text SaveStuff format (level=, score=, ... mixup=) in LOST-A.SAV,
+  RETURN.SAV, TEMPLE.SAV or CRUSADE.SAV.
 
 ## Status (2026-12-06)
 
@@ -74,4 +75,6 @@ change to the games' content is made.
   then 1.0.0.
 - 0.10.1: The Lost Adventures' secret-message contest cut (David); the
   message itself stays. About the Author stays.
+- 0.11.0 (2026-12-09): Kroz again, in the games, ids, binaries, repo and
+  hub; previews recorded again.
 - Next: the first trilogy (`source/KROZTRLI`) could follow as a later job.

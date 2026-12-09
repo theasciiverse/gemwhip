@@ -889,8 +889,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "kroz-ports"
-version = "0.9.0"
+name = "kroz"
+version = "0.11.0"
 dependencies = [
  "env_logger",
  "gilrs",

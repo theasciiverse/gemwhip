@@ -119,6 +119,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Kroz ports $TAG" \
-                 --notes "The Kroz ports $TAG for the Asciiverse catalog, one archive per game. The README lists the controls."
+            || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Kroz $TAG" \
+                 --notes "Kroz $TAG for the Asciiverse catalog, one archive per game. The README lists the controls."
           gh release upload "$TAG" dist/* -R "$GITHUB_REPOSITORY" --clobber

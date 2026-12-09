@@ -1,15 +1,15 @@
 schema_version = 1
-id = "gemwhip-temple"
+id = "crusade-kroz"
 kind = "game"
-title = "Temple of Gemwhip"
-description = "The Holy Grail lies somewhere below, across the lava. Twenty chambers of the bizarre side of Gemwhip, where nothing is what it seems."
+title = "The Final Crusade of Kroz"
+description = "One last descent, for the most fantastic treasure of all: the Fountain of Youth, twenty-five chambers down, at the end of Scott Miller's Super Kroz Trilogy."
 year = 1989
 old = true
 # every source file: GPL version 2 or (at your option) any later version
 license = "GPL-2.0-or-later"
-repo = "theasciiverse/gemwhip"
-collection = "gemwhip"
-provenance = "Scott Miller wrote this game in 1989, the second of a second trilogy in his series for Apogee; Apogee released its Turbo Pascal source in 2009."
+repo = "theasciiverse/kroz"
+collection = "kroz"
+provenance = "Scott Miller wrote this game in 1989 to close a second trilogy in his series for Apogee; Apogee released its Turbo Pascal source in 2009."
 changes = "PATCHES.md"
 topics = ["arcade", "adventure", "classic", "dos", "apogee", "shareware", "gamepad", "rust"]
 genre = "action"
@@ -23,10 +23,10 @@ url = "https://asciiverse.sh"
 name = "Scott Miller"
 url = "https://github.com/tangentforks/kroz"
 
-# the archive holds gemwhip-temple; its levels are compiled in. Saves and high scores
-# go to $XDG_STATE_HOME/gemwhip-temple (~/.local/state/gemwhip-temple, %LOCALAPPDATA%\gemwhip-temple)
+# the archive holds crusade-kroz; its levels are compiled in. Saves and high scores
+# go to $XDG_STATE_HOME/crusade-kroz (~/.local/state/crusade-kroz, %LOCALAPPDATA%\crusade-kroz)
 [exec]
-game = "gemwhip-temple"
+game = "crusade-kroz"
 args = []
 
 # the PC's 80x25 text screen, drawn whole in the middle of the terminal
@@ -43,9 +43,9 @@ mouse = false
 gamepad = true
 system_deps = ["libasound2", "libudev1"]
 
-# 100x30 (asciiverse/record-preview.sh gemwhip-temple): the title, then an early level restored from a save, with creatures closing in and the whip clearing them
+# 100x30 (asciiverse/record-preview.sh crusade-kroz): the title, then an early level restored from a save, with creatures closing in and the whip clearing them
 [media]
-cast = "asciiverse/gemwhip-temple.cast"
+cast = "asciiverse/crusade-kroz.cast"
 thumbnail_at = 30.0
 
 [release]

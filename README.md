@@ -1,13 +1,13 @@
-# Gemwhip
+# Kroz
 
 **You are an archaeologist with a whip, a pocket of gems and no sense of
 self-preservation. Somewhere below lies the treasure. Everything in
 between wants your gems.**
 
-Gemwhip is Scott Miller's series of arcade adventures for Apogee, played
+Kroz is Scott Miller's series of arcade adventures for Apogee, played
 in the IBM PC's text mode, every chamber drawn in the sixteen colours and
 line characters of an 80x25 screen. Red creatures shuffle towards you,
-green ones hurry, blue ones fly, and each one that reaches you takes gems
+green ones hurry, blue ones come fastest of all, and each one that reaches you takes gems
 from your pouch; with no gems left, it takes your life. Your whip cracks
 in all eight directions at once. Teleport scrolls throw you somewhere
 random, which is sometimes better. Touch anything new and a line at the
@@ -20,13 +20,13 @@ This repository brings four of them to today's terminals, translated line
 for line from Scott Miller's Turbo Pascal, so they play, look and sound as
 they did on a 1990 PC:
 
-- **Gemwhip: The Lost Adventures** (`gemwhip-lost`, 1990): seventy-five
+- **The Lost Adventures of Kroz** (`lost-kroz`, 1990): seventy-five
   chambers down to the Sacred Tome, the biggest of them all
-- **Return to Gemwhip** (`gemwhip-return`, 1989): twenty chambers and the
-  Crown, the first of the Super Gemwhip Trilogy
-- **Temple of Gemwhip** (`gemwhip-temple`, 1989): twenty more, and the
+- **Return to Kroz** (`return-kroz`, 1989): twenty chambers and the
+  Crown, the first of the Super Kroz Trilogy
+- **Temple of Kroz** (`temple-kroz`, 1989): twenty more, and the
   Holy Grail waiting beyond the lava
-- **Gemwhip: The Final Crusade** (`gemwhip-crusade`, 1990): one last
+- **The Final Crusade of Kroz** (`crusade-kroz`, 1989): one last
   descent, twenty-five chambers down to the Fountain of Youth
 
 ## Controls
@@ -49,12 +49,12 @@ more forgiving pace.
 
 ## Running
 
-`gemwhip-lost`, `gemwhip-return`, `gemwhip-temple` and `gemwhip-crusade`,
+`lost-kroz`, `return-kroz`, `temple-kroz` and `crusade-kroz`,
 in a terminal of at least 80x25. `--mute` turns the PC speaker off. Saves
 and high scores go in `$XDG_STATE_HOME/<id>` (`~/.local/state/<id>`), in
 `~/Library/Application Support/<id>` on macOS and `%LOCALAPPDATA%\<id>`
-on Windows; `GEMWHIP_STATE_DIR` puts them somewhere else.
-`RUST_LOG=debug gemwhip-lost 2>gemwhip-lost.log` writes a session log.
+on Windows; `KROZ_STATE_DIR` puts them somewhere else.
+`RUST_LOG=debug lost-kroz 2>lost-kroz.log` writes a session log.
 
 ## History
 
@@ -110,21 +110,6 @@ changes to the games themselves, one commit each:
   report the message for a certificate, and the four lines about it
   after the message is found. The message itself, carved in the old
   tree, is still there to find.
-- **New ids and binaries** (`6215fc7`): `gemwhip-lost`,
-  `gemwhip-return`, `gemwhip-temple` and `gemwhip-crusade`, with state
-  folders of the same names and `GEMWHIP_STATE_DIR`.
-- **The series is called Gemwhip in the games** (`7738f48`): titles,
-  menus, story and help pages, messages, endings, high score tables and
-  the sign-off, rewrapped where the longer name needs it; the Story
-  pages drop the sentence about where the old name came from. The bonus
-  letters are G, E, M and S, collected in order as before. The floor
-  plans that spell the name are swapped as the level files are loaded
-  (`src/names.rs`), each row keeping its length: the extra letters take
-  the wall cells beside the words, and where there are none a word or
-  one or two floor cells (listed in the file). `source/` is unchanged.
-- **The Lost Adventures' title logo spells GEMWHIP** (`acc639b`), in the
-  original's block letters and shading, without the registered mark.
-
 Levels, rules, timing, sounds and the rest of the text are as Scott
 Miller wrote them.
 

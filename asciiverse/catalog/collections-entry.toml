@@ -1,5 +1,5 @@
 # for hub/catalog/collections.toml
-[gemwhip]
-name = "Gemwhip"
-url = "https://github.com/theasciiverse/gemwhip"
-description = "Scott Miller's arcade adventures for Apogee, 1989 and 1990, from the Turbo Pascal source Apogee released in 2009: The Lost Adventures, Return to Gemwhip, Temple of Gemwhip and The Final Crusade"
+[kroz]
+name = "Kroz"
+url = "https://github.com/theasciiverse/kroz"
+description = "Scott Miller's arcade adventures for Apogee, 1989 and 1990, from the Turbo Pascal source Apogee released in 2009: The Lost Adventures, Return to Kroz, Temple of Kroz and The Final Crusade"
