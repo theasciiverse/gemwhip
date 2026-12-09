@@ -54,7 +54,6 @@ fn level_one_matches_the_source() {
     let text = g.d.sh.screen().text();
     assert!(text.contains("YOUR"), "{text}");
     assert!(text.contains("STORAGE"), "{text}");
-    assert!(text.contains("GEMWHIP") && !text.contains("KROZ"), "{text}");
 }
 
 fn keys(at: &mut u64, ks: &[BiosKey], gap: u64) -> Vec<Scripted> {

@@ -33,13 +33,13 @@ impl Lost {
 
     pub(crate) fn tablet_message(&mut self, level: i32) {
         match level {
-            1 => self.flash(4, 25, "Once again you uncover the hidden tunnel leading to Gemwhip!"),
-            2 => self.flash(6, 25, "Warning to all Adventurers:  No one returns from Gemwhip!"),
+            1 => self.flash(5, 25, "Once again you uncover the hidden tunnel leading to Kroz!"),
+            2 => self.flash(7, 25, "Warning to all Adventurers:  No one returns from Kroz!"),
             4 => self.flash(8, 25, "Adventurer, try the top right corner if you desire."),
             6 => self.flash(6, 25, "A strange magical gravity force is tugging you downward!"),
             8 => self.flash(10, 25, "Play this level as if viewing it from the side."),
             9 => self.flash(10, 25, "Explorer, you fell into a trap with no way out!"),
-            10 => self.flash(2, 25, "A magical forest grows out of control in this region of Gemwhip!"),
+            10 => self.flash(3, 25, "A magical forest grows out of control in this region of Kroz!"),
             11 => self.flash(14, 25, "The tunnel below contains a magic spell."),
             18 => self.flash(14, 25, "Adventurer, check the \"Valley of the M\"!"),
             22 => self.flash(16, 25, "These walls will seek to entrap you!"),
@@ -99,7 +99,7 @@ impl Lost {
                 self.flash(13, 25, "\"...And you are found worthy, Adventurer!\"");
             }
             52 => self.flash(18, 25, "Up 4 steps, then left 16 steps."),
-            54 => self.flash(23, 25, "G stands from Gemwhip!"),
+            54 => self.flash(24, 25, "K stands from Kroz!"),
             56 => {
                 self.transform(17, Some(32), 4, |g| {
                     g.col(7, 7);
@@ -140,7 +140,7 @@ impl Lost {
             72 => {
                 self.flash(6, 25, "You feel the entire chamber shiver for a brief moment...");
                 self.flash(9, 25, "then a message magically appears on the tablet...");
-                self.flash(2, 25, "\"Find the Sacred Tome of Gemwhip, use it's wisdom to free us...\"");
+                self.flash(3, 25, "\"Find the Sacred Tome of Kroz, use it's wisdom to free us...\"");
                 for _ in 1..=25000 {
                     let r = self.random(5000);
                     self.sound(r + 3000);
@@ -698,7 +698,7 @@ impl Lost {
                     self.nosound();
                     self.score += 1000;
                     self.update_info();
-                    self.flash(16, 25, "Super Gemwhip Bonus -- 10,000 points!");
+                    self.flash(17, 25, "Super Kroz Bonus -- 10,000 points!");
                 }
             }
             52..=54 => {
@@ -917,7 +917,7 @@ impl Lost {
         self.nosound();
         self.keep_i_vars();
         if self.level == 75 {
-            self.flash(8, 25, "You've finally reached the deepest chamber of Gemwhip!");
+            self.flash(9, 25, "You've finally reached the deepest chamber of Kroz!");
         } else if self.sideways {
             self.flash(13, 25, "Press any key to begin this SIDEWAYS level.");
         } else {
@@ -1108,7 +1108,7 @@ impl Lost {
     }
 
     fn tome(&mut self, xway: i32, yway: i32) {
-        log::info!("the Tome of Gemwhip");
+        log::info!("the Tome of Kroz");
         self.tome_message();
         for _ in 1..=3 {
             self.tome_effects();
@@ -1137,7 +1137,7 @@ impl Lost {
         self.score += 5000;
         self.update_info();
         self.clear_keys();
-        self.flash(5, 25, "The Sacred Tome of Gemwhip is finally yours--50,000 points!");
+        self.flash(6, 25, "The Sacred Tome of Kroz is finally yours--50,000 points!");
         self.flash(9, 25, "Congratualtions, Adventurer, you finally did it!!!");
     }
 

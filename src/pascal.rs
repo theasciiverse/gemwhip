@@ -1,6 +1,6 @@
 //! Reads the levels straight out of Scott Miller's Pascal source.
 //!
-//! Every Gemwhip level that has a floor plan is a procedure in the original
+//! Every Kroz level that has a floor plan is a procedure in the original
 //! source (`procedure Level1; begin FP[1]:= '...'; ... end;`), and the
 //! random levels are rows of numbers in `Define_Levels` (`DF[3]:= ...`).
 //! The ports carry those source files as they are and run the simple

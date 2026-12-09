@@ -120,8 +120,8 @@ impl Return {
         self.bor(0);
         self.bak(0, 0);
         self.d.clrscr();
-        self.gotoxy(32, 1);
-        self.write("RETURN TO GEMWHIP");
+        self.gotoxy(33, 1);
+        self.write("RETURN TO KROZ");
         self.gotoxy(26, 2);
         self.writeln("An Apogee Software Production");
         self.cur(1);

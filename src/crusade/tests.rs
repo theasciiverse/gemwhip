@@ -49,9 +49,9 @@ fn level_one_matches_the_source() {
     assert_eq!(g.pf(g.px, g.py), 40);
     g.display_playfield();
     let text = g.d.sh.screen().text();
-    // the letters of the floor plan's "the final crusade of gemwhip"
+    // the letters of the floor plan's "the final crusade of kroz"
     assert!(text.contains("THE"), "{text}");
-    assert!(text.contains("CRUSADE") && text.contains("GEMWHIP"), "{text}");
+    assert!(text.contains("CRUSADE"), "{text}");
     assert!(text.contains("APOGEE"), "{text}");
 }
 

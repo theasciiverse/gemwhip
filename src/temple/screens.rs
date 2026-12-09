@@ -126,8 +126,8 @@ impl Temple {
         self.bor(3);
         self.cur(3);
         self.col(9, 9);
-        self.gotoxy(32, 3);
-        self.write("TEMPLE OF GEMWHIP");
+        self.gotoxy(33, 3);
+        self.write("TEMPLE OF KROZ");
         self.gotoxy(18, 10);
         self.col(15, 7);
         self.write("Is your screen Color or Monochrome (C/M)? C");
@@ -294,12 +294,12 @@ impl Temple {
         self.bor(4);
         self.d.clrscr();
         self.cur(3);
-        self.gotoxy(31, 1);
+        self.gotoxy(32, 1);
         self.col(4, 7);
         self.bak(1, 0);
-        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
-        self.gotoxy(31, 3);
-        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
+        self.write("▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄");
+        self.gotoxy(32, 3);
+        self.write("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
         self.gotoxy(25, 5);
         self.col(15, 15);
         self.write("An Apogee Software Production");
@@ -308,11 +308,11 @@ impl Temple {
         self.gotoxy(1, 9);
         self.col(11, 7);
         self.writeln("  You've discovered a new passage leading deep into the trecherous kingdom of");
-        self.writeln("  Gemwhip.  A message reveals that the Holy Grail awaits somewhere below.");
-        self.writeln("  With your worn lantern you journey downward void of fear,  sweat beading on");
-        self.writeln("  your forehead as you anticipate great treasures.  Undoubtedly, the Grail must");
-        self.writeln("  be guarded by unspeakable dangers.  Still, armed with a whip and great");
-        self.writeln("       courage you decide to continue your quest, and journey downward...");
+        self.writeln("  Kroz.  A message reveals that the Holy Grail awaits somewhere below.   With");
+        self.writeln("  your worn lantern you journey downward void of fear,  sweat beading on your");
+        self.writeln("  forehead as you anticipate great treasures.  Undoubtedly, the Grail must be");
+        self.writeln("  guarded by unspeakable dangers.  Still, armed with a whip and great courage");
+        self.writeln("           you decide to continue your quest, and journey downward...");
         self.gotoxy(1, 17);
         self.col(10, 7);
         self.write("         Use the cursor keys to move yourself (");
@@ -346,10 +346,10 @@ impl Temple {
         self.bak(4, 7);
         loop {
             loop {
-                self.gotoxy(31, 2);
+                self.gotoxy(32, 2);
                 let r = self.random(16);
                 self.col(r, 0);
-                self.write(" TEMPLE OF GEMWHIP ");
+                self.write(" TEMPLE OF KROZ ");
                 self.delay(50);
                 if self.keypressed() {
                     break;
@@ -403,10 +403,10 @@ impl Temple {
         self.write("Press any key.");
         self.bak(4, 7);
         loop {
-            self.gotoxy(31, 2);
+            self.gotoxy(32, 2);
             let r = self.random(16);
             self.col(r, 0);
-            self.write(" TEMPLE OF GEMWHIP ");
+            self.write(" TEMPLE OF KROZ ");
             self.delay(50);
             if self.keypressed() {
                 break;
@@ -422,22 +422,22 @@ impl Temple {
             self.d.clrscr();
             self.cur(3);
             self.col(15, 9);
-            self.gotoxy(32, 2);
-            self.write("TEMPLE OF GEMWHIP");
+            self.gotoxy(33, 2);
+            self.write("TEMPLE OF KROZ");
             self.gotoxy(17, 4);
             self.col(6, 7);
             self.write("Copyright (c) 1990 Apogee Software Productions");
-            self.gotoxy(6, 6);
-            self.write("Version 1.1 -- Volume II of the Super Gemwhip Trilogy by Scott Miller");
+            self.gotoxy(7, 6);
+            self.write("Version 1.1 -- Volume II of the Super Kroz Trilogy by Scott Miller");
             self.gotoxy(1, 8);
             self.col(4, 7);
             for _ in 1..=80 {
                 self.wc(196);
             }
             for (y, k, rest) in [
-                (14, "B", "egin your descent into Gemwhip..."),
+                (14, "B", "egin your descent into Kroz..."),
                 (16, "I", "nstructions"),
-                (18, "S", "tory Behind Gemwhip"),
+                (18, "S", "tory Behind Kroz"),
             ] {
                 self.col(14, 15);
                 self.gotoxy(28, y);
@@ -471,7 +471,7 @@ impl Temple {
                     self.clear_keys();
                     self.page_text(32, "THE INSTRUCTIONS", "────────────────", INSTRUCTIONS2);
                 }
-                b'S' => self.page(13, 28, "THE STORY BEHIND GEMWHIP", "────────────────────────", STORY),
+                b'S' => self.page(13, 29, "THE STORY BEHIND KROZ", "─────────────────────", STORY),
                 _ => {
                     // 'B', and anything else: goto DESCENT
                     for x in (4..=40).rev() {
@@ -569,8 +569,8 @@ impl Temple {
         self.cur(3);
         self.load_high_scores();
         self.col(9, 9);
-        self.gotoxy(27, 3);
-        self.write("TEMPLE OF GEMWHIP");
+        self.gotoxy(28, 3);
+        self.write("TEMPLE OF KROZ");
         self.col(11, 7);
         self.gotoxy(16, 5);
         self.write("NAME");
@@ -675,10 +675,10 @@ impl Temple {
             self.d.clrscr();
             if !play_again {
                 self.gotoxy(1, 2);
-                self.writeln("Congratulations for completing TEMPLE OF GEMWHIP!");
+                self.writeln("Congratulations for completing TEMPLE OF KROZ!");
             } else {
-                self.gotoxy(15, 2);
-                self.writeln("TEMPLE OF GEMWHIP");
+                self.gotoxy(16, 2);
+                self.writeln("TEMPLE OF KROZ");
             }
             self.sign_off();
         }
@@ -1034,10 +1034,10 @@ impl Temple {
                 self.col(31, 23);
                 self.wc(STATUE);
             }
-            48 => self.letter(b'G'),
-            49 => self.letter(b'E'),
-            50 => self.letter(b'M'),
-            51 => self.letter(b'S'),
+            48 => self.letter(b'K'),
+            49 => self.letter(b'R'),
+            50 => self.letter(b'O'),
+            51 => self.letter(b'Z'),
             52 | 53 => {
                 self.col(6, 7);
                 self.wc(WALL);
@@ -1402,11 +1402,10 @@ fn val(s: &[u8]) -> i32 {
 }
 
 const INSTRUCTIONS1: &[&str] = &[
-    "   Temple of Gemwhip is a game of exploration and survival.  Your journey will",
+    "   Temple of Kroz is a game of exploration and survival.  Your journey will",
     " take you through 20 very dangerous chambers, each riddled with diabolical",
     " traps and hideous creatures.   Hidden in the deepest chamber lies the",
-    " priceless Grail of Gemwhip--your quest.",
-    " Use the cursor pad to move 8 directions.",
+    " priceless Grail of Kroz--your quest. Use the cursor pad to move 8 directions.",
     "   The chambers contain dozens of treasures, spells, traps and other unknowns.",
     " Touching an object for the first time will reveal a little of its identity,",
     " but it will be left to you to decide how best to use it--or avoid it.",
@@ -1424,8 +1423,8 @@ const INSTRUCTIONS1: &[&str] = &[
 ];
 
 const INSTRUCTIONS2: &[&str] = &[
-    "   Temple of Gemwhip will present you with many challenges.  You will venture",
-    " deep underground and probably not make it out alive!",
+    "   Temple of Kroz will present you with many challenges.  You will venture deep",
+    " underground and probably not make it out alive!",
     "",
     " Hints:  * Use your player to touch each new object to find out about it.  When",
     "           you first touch an object a message appears at the bottom of the",
@@ -1442,27 +1441,28 @@ const INSTRUCTIONS2: &[&str] = &[
     " have finished this game on the \"Advanced\" skill level, with over 160 gems and",
     " 70 whips left to spare.  On the \"Novice\" level I can play and win one handed!",
     "   There's many secret tricks in this game that can help you, but even",
-    " without these hidden maneuvers you can complete Temple of Gemwhip.",
+    " without these hidden maneuvers you can complete Temple of Kroz.",
 ];
 
 const STORY: &[&str] = &[
-    "   The original Gemwhip Trilogy (consisting of Caverns, Dungeons and Kingdom of",
-    " Gemwhip) was developed after I spent many hours playing another",
+    "   The original Kroz Trilogy (consisting of Caverns of Kroz, Dungeons of Kroz,",
+    " and Kingdom of Kroz) was developed after I spent many hours playing another",
     " explore-the-levels type game titled Rogue.  I never could finish Rogue,",
     " though, because the game relied too much on luck and random occurrences.",
-    "   The game was first designed without predefined level layouts, meaning every",
-    " level was a random placement of creatures and play field objects.  New",
-    " objects, like spells, lava, doors, etc., were added quickly as the first",
-    " Gemwhip game took shape, including the ability to have predefined level floor",
-    " plans.",
+    "   The name \"Kroz\" is actually Zork (an Infocom text adventure) spelled in",
+    " reverse.  Many players still inquire about this bit of trivia.  The game was",
+    " first designed without predefined level layouts, meaning every level was a",
+    " random placement of creatures and play field objects.  New objects, like",
+    " spells, lava, doors, etc., were added quickly as the first Kroz game took",
+    " shape, including the ability to have predefined level floor plans.",
     "   One of my objects was to create a game that wasn't all fast paced action,",
-    " but also included strategy and puzzle solving.  Kingdom of Gemwhip was entered",
+    " but also included strategy and puzzle solving.  Kingdom of Kroz was entered",
     " in a national programming contest in 1988 and took top honors in the game",
     " category, and number two overall (beat out by a spreadsheet program).",
-    "   The latest Gemwhip Trilogy has been greatly re-designed and re-programmed,",
-    " but the familiar appearance has been mostly maintained.  You will discover new",
+    "   The latest Kroz Trilogy has been greatly re-designed and re-programmed, but",
+    " the familiar appearance has been mostly maintained.  You will discover new",
     " dangers, creatures and objects in your adventures below.  Good luck...",
-    "   Gemwhip: The Lost Adventures is the latest and greatest of the epic Gemwhip",
+    "   The Lost Adventures of Kroz is the latest and greatest of the epic Kroz",
     " saga, with 75 all-new, puzzle-packed levels.  Will be ready by January 1990.",
 ];
 

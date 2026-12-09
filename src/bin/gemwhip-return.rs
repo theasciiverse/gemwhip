@@ -1,6 +1,6 @@
-//! Return to Gemwhip (Scott Miller, 1989).
+//! Return to Kroz (Scott Miller, 1989).
 
-const HELP: &str = "gemwhip-return: Return to Gemwhip (Scott Miller, 1989)
+const HELP: &str = "gemwhip-return: Return to Kroz (Scott Miller, 1989)
 
 Arrows (and Home, PgUp, End, PgDn for the diagonals) or U I O J K N M ,
 move; W whips, T teleports, P pauses, S saves, R restores, Q or Esc quits.

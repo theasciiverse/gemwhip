@@ -194,7 +194,7 @@ impl Lost {
         self.bak(0, 0);
         self.d.clrscr();
         self.gotoxy(27, 2);
-        self.write("GEMWHIP: THE LOST ADVENTURES");
+        self.write("THE LOST ADVENTURES OF KROZ");
         self.gotoxy(26, 3);
         self.writeln("An Apogee Software Production");
         self.cur(2);
@@ -282,7 +282,7 @@ impl Lost {
         self.clear_keys();
         self.col(16, 31);
         self.bak(self.bb, 0);
-        self.print(5, 1, "YOUR QUEST FOR THE ANCIENT TOME OF GEMWHIP WAS SUCCESSFUL!!");
+        self.print(6, 1, "YOUR QUEST FOR THE ANCIENT TOME OF KROZ WAS SUCCESSFUL!!");
         self.bak(0, 0);
         self.high_score(false);
     }
@@ -353,7 +353,7 @@ impl Lost {
         self.load_high_scores();
         self.col(9, 9);
         self.gotoxy(21, 3);
-        self.write("GEMWHIP: THE LOST ADVENTURES");
+        self.write("THE LOST ADVENTURES OF KROZ");
         self.col(11, 7);
         self.gotoxy(16, 5);
         self.write("NAME");
@@ -458,10 +458,10 @@ impl Lost {
             self.d.clrscr();
             if !play_again {
                 self.gotoxy(1, 2);
-                self.writeln("You've completed GEMWHIP: THE LOST ADVENTURES!");
+                self.writeln("You've completed THE LOST ADVENTURES OF KROZ!");
             } else {
                 self.gotoxy(17, 2);
-                self.writeln("GEMWHIP: THE LOST ADVENTURES");
+                self.writeln("THE LOST ADVENTURES OF KROZ");
             }
             self.sign_off();
         }
@@ -793,8 +793,8 @@ impl Lost {
         self.score += 2500;
         self.update_info();
         self.flash(7, 25, "You have found the Amulet of Yendor -- 25,000 points!");
-        self.flash(4, 25, "(It seems that Gemwhip and Rogue share the same underground!)");
-        self.flash(4, 25, "Your quest for the treasure of Gemwhip must still continue...");
+        self.flash(5, 25, "(It seems that Kroz and Rogue share the same underground!)");
+        self.flash(5, 25, "Your quest for the treasure of Kroz must still continue...");
     }
 
     pub(crate) fn end_routine(&mut self) {
@@ -841,7 +841,7 @@ impl Lost {
         self.bak(2, 7);
         self.wc(STAIRS);
         self.restore_border();
-        self.flash(13, 25, "You are magically transported from Gemwhip!");
+        self.flash(14, 25, "You are magically transported from Kroz!");
         self.clear_keys();
         self.col(15, 15);
         self.bak(0, 0);
@@ -923,20 +923,20 @@ impl Lost {
         self.writeln(" to the first page.  You read the book intently, quickly");
         self.writeln(" deciphering the archaic writings.");
         self.writeln("   You learn of Lord Dullwit, the once powerful and benevolent");
-        self.writeln(" ruler of Gemwhip, who sought wealth and education for his");
-        self.writeln(" people.  The magnificent kingdom of Gemwhip was once a great");
-        self.writeln(" empire, until it was overthrown by an evil Wizard, who wanted");
-        self.writeln(" the riches of Gemwhip for himself.");
+        self.writeln(" ruler of Kroz, who sought wealth and education for his people.");
+        self.writeln(" The magnificent kingdom of Kroz was once a great empire, until");
+        self.writeln(" it was overthrown by an evil Wizard, who wanted the riches of");
+        self.writeln(" Kroz for himself.");
         self.writeln("   Using magic beyond understanding, the Wizard trapped Lord");
-        self.writeln(" Dullwit and his people in a chamber so deep in Gemwhip that");
-        self.writeln(" any hope of escape was fruitless.");
+        self.writeln(" Dullwit and his people in a chamber so deep in Kroz that any");
+        self.writeln(" hope of escape was fruitless.");
         self.writeln("   The Wizard then built hundreds of deadly chambers that would");
-        self.writeln(" stop anyone from ever rescuing the good people of Gemwhip.");
+        self.writeln(" stop anyone from ever rescuing the good people of Kroz.");
         self.writeln("   Once again your thoughts becomes clear:  To venture into the");
-        self.writeln(" depths once more and set free the people of Gemwhip, in:");
+        self.writeln(" depths once more and set free the people of Kroz, in:");
         self.d.writeln();
         self.col(14, 15);
-        self.writeln("                THE UNDERGROUND EMPIRE OF GEMWHIP");
+        self.writeln("                  THE UNDERGROUND EMPIRE OF KROZ");
         self.clear_keys();
         self.d.window(1, 1, 80, 25);
         self.bak(0, 0);

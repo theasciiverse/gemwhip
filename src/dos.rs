@@ -1,4 +1,4 @@
-//! The PC the Gemwhip games were written for, as much of it as they use:
+//! The PC the Kroz games were written for, as much of it as they use:
 //! Turbo Pascal's CRT unit on an 80x25 colour text screen, the Turbo3
 //! unit's `Kbd`, the BIOS keyboard buffer, the PC speaker, `Delay`, and
 //! Turbo Pascal's `Random`.

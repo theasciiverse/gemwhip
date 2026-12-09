@@ -1,6 +1,6 @@
-//! Temple of Gemwhip (Scott Miller, 1989).
+//! Temple of Kroz (Scott Miller, 1989).
 
-const HELP: &str = "gemwhip-temple: Temple of Gemwhip (Scott Miller, 1989)
+const HELP: &str = "gemwhip-temple: Temple of Kroz (Scott Miller, 1989)
 
 Twenty chambers of gems, whips, spells and creatures, down to the Holy
 Grail. Arrows (and Home, PgUp, End, PgDn for the diagonals) or U I O J K N M ,

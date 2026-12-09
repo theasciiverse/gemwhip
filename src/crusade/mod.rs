@@ -19,7 +19,7 @@ use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
 pub const ID: &str = "gemwhip-crusade";
-pub const TITLE: &str = "Gemwhip: The Final Crusade";
+pub const TITLE: &str = "The Final Crusade of Kroz";
 
 const CRUSADE_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/FINAL/CRUSADE.LEV");
 
@@ -278,7 +278,7 @@ impl Crusade {
             hide_level: false,
             hide_gems: false,
             color: false,
-            source: pascal::procedures(&crate::names::levels(CRUSADE_LEV)),
+            source: pascal::procedures(CRUSADE_LEV),
             bot: None,
         }
     }

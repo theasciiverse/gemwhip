@@ -17,7 +17,7 @@ use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
 pub const ID: &str = "gemwhip-lost";
-pub const TITLE: &str = "Gemwhip: The Lost Adventures";
+pub const TITLE: &str = "The Lost Adventures of Kroz";
 
 const LOST1_LEV: &[u8] = include_bytes!("../../source/LOSTKROZ/MASTER/LOST1.LEV");
 const LOST2_LEV: &[u8] = include_bytes!("../../source/LOSTKROZ/MASTER/LOST2.LEV");
@@ -216,9 +216,9 @@ pub struct Lost {
 
 impl Lost {
     pub fn new(d: Dos) -> Lost {
-        let mut source = pascal::procedures(&crate::names::levels(LOST1_LEV));
-        source.extend(pascal::procedures(&crate::names::levels(LOST2_LEV)));
-        source.extend(pascal::procedures(&crate::names::levels(LOST2B_LEV)));
+        let mut source = pascal::procedures(LOST1_LEV);
+        source.extend(pascal::procedures(LOST2_LEV));
+        source.extend(pascal::procedures(LOST2B_LEV));
         Lost {
             d,
             parsed: [0; TOT_OBJECTS + 1],
