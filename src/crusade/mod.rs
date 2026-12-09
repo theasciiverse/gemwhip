@@ -18,7 +18,7 @@ use crate::dos::{Dos, Halt};
 use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
-pub const ID: &str = "gemwhip-crusade";
+pub const ID: &str = "crusade-kroz";
 pub const TITLE: &str = "The Final Crusade of Kroz";
 
 const CRUSADE_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/FINAL/CRUSADE.LEV");

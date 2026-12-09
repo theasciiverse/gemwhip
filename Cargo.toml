@@ -1,31 +1,31 @@
 [package]
-name = "gemwhip"
-version = "0.10.1"
+name = "kroz"
+version = "0.11.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Gemwhip: Scott Miller's arcade adventures for Apogee (1989 and 1990) translated from their Turbo Pascal source to Rust, for the Asciiverse catalog"
+description = "Kroz: Scott Miller's arcade adventures for Apogee (1989 and 1990) translated from their Turbo Pascal source to Rust, for the Asciiverse catalog"
 license = "GPL-2.0-or-later"
 publish = false
 
 [lib]
-name = "gemwhip"
+name = "kroz"
 path = "src/lib.rs"
 
 [[bin]]
-name = "gemwhip-lost"
-path = "src/bin/gemwhip-lost.rs"
+name = "lost-kroz"
+path = "src/bin/lost-kroz.rs"
 
 [[bin]]
-name = "gemwhip-return"
-path = "src/bin/gemwhip-return.rs"
+name = "return-kroz"
+path = "src/bin/return-kroz.rs"
 
 [[bin]]
-name = "gemwhip-temple"
-path = "src/bin/gemwhip-temple.rs"
+name = "temple-kroz"
+path = "src/bin/temple-kroz.rs"
 
 [[bin]]
-name = "gemwhip-crusade"
-path = "src/bin/gemwhip-crusade.rs"
+name = "crusade-kroz"
+path = "src/bin/crusade-kroz.rs"
 
 [dependencies]
 ratatui = "0.30"

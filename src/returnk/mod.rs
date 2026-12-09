@@ -17,7 +17,7 @@ use crate::dos::{Dos, Halt};
 use crate::pascal::{self, Stmt};
 use std::collections::HashMap;
 
-pub const ID: &str = "gemwhip-return";
+pub const ID: &str = "return-kroz";
 pub const TITLE: &str = "Return to Kroz";
 
 const RETURN_LEV: &[u8] = include_bytes!("../../source/SUPERKZ/RETURN/RETURN.LEV");
